@@ -167,6 +167,26 @@ footer p{margin:0;font-weight:500}
 .shots.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
 .hero-txt .links{margin-top:-4px}
 @media (max-width:720px){.shots.two{grid-template-columns:minmax(0,1fr)}}
+html{scroll-behavior:smooth}
+section[id],footer[id]{scroll-margin-top:12px}
+.nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-weight:600;font-size:15px}
+.nav a{color:inherit;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.nav a:hover,.nav a:focus-visible{border-bottom-color:currentColor}
+@media (max-width:720px){.nav{order:3;width:100%;gap:4px 14px;font-size:14px}}
+@media (min-width:721px) and (min-height:540px){
+.pinkzone{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.pinkzone header.top{padding:clamp(12px,2.6svh,22px) 0}
+.hero{flex:1;padding-top:clamp(8px,2.5svh,44px)}
+.hero-top{flex:1}
+h1{font-size:clamp(32px,min(6vw,8svh),68px)}
+.hero-txt{gap:clamp(14px,3svh,26px);padding-bottom:clamp(16px,3.5svh,36px)}
+.lead{font-size:clamp(17px,min(2.2vw,2.9svh),22px)}
+.me{width:auto;max-width:100%;max-height:calc(100svh - 270px);justify-self:end;object-fit:contain;object-position:right bottom}
+.pinkzone .stat{padding:clamp(12px,2.4svh,20px) 22px clamp(14px,3svh,30px) 0}
+.pinkzone .stat + .stat{padding-left:22px}
+.pinkzone .stat b{font-size:clamp(28px,min(4.6vw,6.4svh),50px)}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media (prefers-reduced-motion:no-preference){
 .hero-txt>*{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
 .hero-txt>*:nth-child(2){animation-delay:.12s}
@@ -196,6 +216,13 @@ footer p{margin:0;font-weight:500}
     <b>Андрей Юрченко</b>
     <span>Маркетолог и креатор, Бишкек</span>
   </div>
+  <nav class="nav" aria-label="Разделы">
+    <a href="#cases">Кейсы</a>
+    <a href="#reels">Ролики</a>
+    <a href="#sites">Сайты</a>
+    <a href="#reports">Отчёты</a>
+    <a href="#contact">Контакты</a>
+  </nav>
   <div class="links">
     <a class="btn" href="https://www.instagram.com/andrey.yourch">Instagram</a>
     <a class="btn fill" href="https://t.me/Youreeoq">Написать в Telegram</a>
@@ -229,7 +256,7 @@ footer p{margin:0;font-weight:500}
   </div>
 </section>
 
-<section class="band s-dark">
+<section id="cases" class="band s-dark">
   <h2>Юридическая компания, Бишкек. Два месяца работы</h2>
   <div class="stats">
     <div class="stat"><b>439 235 сом</b><span>потрачено на рекламу</span></div>
@@ -286,7 +313,7 @@ footer p{margin:0;font-weight:500}
   </div>
 </section>
 
-<section>
+<section id="reels">
   <h2>Ролики, которые можно посмотреть</h2>
   <p class="note">Reels для @f2b.kz, онлайн-факторинг в Казахстане. Нажмите на обложку, ролик откроется в Instagram.</p>
   <div class="rgrid">
@@ -329,7 +356,7 @@ footer p{margin:0;font-weight:500}
   </div>
 </section>
 
-<section>
+<section id="sites">
   <h2>Сайты, которые я сделал сам</h2>
   <div class="shots two">
     <figure>
@@ -343,7 +370,7 @@ footer p{margin:0;font-weight:500}
   </div>
 </section>
 
-<section>
+<section id="reports">
   <h2>Образцы отчётов, которые вы будете получать</h2>
   <p class="note">Цифры в образцах условные, они показывают формат отчёта. Реальные результаты смотрите в кейсах выше.</p>
   <div class="shots">
@@ -400,7 +427,7 @@ footer p{margin:0;font-weight:500}
   </div>
 </section>
 
-<footer class="band">
+<footer class="band" id="contact">
   <h2>Напишите, обсудим ваш проект</h2>
   <div class="contact">Telegram @Youreeoq</div>
   <p>Телефон и WhatsApp: <a href="tel:+996505932858">+996 505 932 858</a>. Instagram и Threads: @andrey.yourch. Почта: andrejyourchenko@gmail.com</p>
