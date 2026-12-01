@@ -20,7 +20,7 @@
 :root{
   color-scheme:light;
   --paper:#ffffff; --card:#ffffff; --ink:#15131f; --muted:#5d5a6e; --hair:#dcd9e3; --line:#dcd9e3;
-  --pink:#ff2d87; --pink-ink:#15131f; --yellow:#ffe94a; --mist:#f1eff4;
+  --pink:#6e1b2d; --pink-ink:#15131f; --yellow:#ffe08a; --mist:#f1eff4;
   --display:"Unbounded","Arial Black",system-ui,sans-serif;
   --body:"Golos Text","Segoe UI",system-ui,-apple-system,sans-serif;
 }
@@ -103,7 +103,7 @@ figcaption{font-size:14px;color:var(--muted)}
 .rt th{background:var(--ink);color:#fff;font-weight:600;text-align:right;padding:9px 10px;font-size:13px;line-height:1.25;vertical-align:bottom}
 .rt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
 .rt th:first-child,.rt td:first-child{text-align:left;white-space:normal}
-.rt td.k{background:#ffd3e6;font-weight:700}
+.rt td.k{background:#f3dce0;font-weight:700}
 .rt th.k{background:var(--pink);color:var(--ink)}
 .rt tr.sum td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
 .qual{display:grid;gap:10px}
@@ -205,6 +205,13 @@ h1{font-size:clamp(32px,min(6vw,8svh),68px)}
 .js .rcard{transition:transform .25s}
 .js .rcard:hover{transform:translateY(-4px)}
 }
+
+.pinkzone,footer.band{--ink:#fff7f2;--hair:#a55a68;color:#fff7f2}
+.pinkzone .btn.fill,footer.band .btn.fill{color:#5c1626}
+.play{border-color:#fff7f2}
+.play::after{border-left-color:#fff7f2}
+.rt th.k{color:#fff7f2}
+.s-dark .case li::before{background:#e8a3ae}
 </style>
 </head>
 <body>
