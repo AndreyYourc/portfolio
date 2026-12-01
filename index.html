@@ -96,6 +96,20 @@ figure .shot{background:var(--mist);border-radius:14px;padding:14px;overflow-x:a
 .s-dark figure .shot,.s-mist figure .shot{background:#fff}
 figure img{display:block;max-width:100%;height:auto;border-radius:6px}
 figcaption{font-size:14px;color:var(--muted)}
+.rep{--ink:#15131f;--hair:#dcd9e3;background:#fff;color:var(--ink);border-radius:14px;padding:16px 16px 12px;overflow-x:auto}
+.rep h4{font-family:var(--display);font-size:15px;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.rt{border-collapse:collapse;width:100%;min-width:640px;font-size:14px;font-variant-numeric:tabular-nums}
+.rt th{background:var(--ink);color:#fff;font-weight:600;text-align:right;padding:9px 10px;font-size:13px;line-height:1.25;vertical-align:bottom}
+.rt td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--hair);white-space:nowrap}
+.rt th:first-child,.rt td:first-child{text-align:left;white-space:normal}
+.rt td.k{background:#ffe3ef;font-weight:700}
+.rt th.k{background:var(--pink);color:var(--ink)}
+.rt tr.sum td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.qual{display:grid;gap:10px}
+.qual div{display:grid;grid-template-columns:minmax(110px,170px) 1fr auto;gap:12px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}
+.qual i{display:block;height:16px;border-radius:4px;background:#c9c5d3}
+.qual .k i{background:var(--pink)}
+.qual b{font-weight:700;min-width:96px;text-align:right}
 .shots{display:flex;flex-direction:column;gap:22px}
 
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
@@ -179,9 +193,9 @@ footer p{margin:0;font-weight:500}
     <img class="me" src="img/me.webp" alt="Андрей Юрченко улыбается, чёрно-белый портрет по пояс, вырезанный на розовом фоне" width="760" height="996">
   </div>
   <div class="stats">
-    <div class="stat"><b>×5,9</b><span>на каждый сом рекламы клиент получил 5,9 сома в договорах</span></div>
+    <div class="stat"><b>×6,3</b><span>на каждый сом рекламы клиент получил 6,3 сома в договорах</span></div>
     <div class="stat"><b>0,07 $</b><span>самая дешёвая заявка от клиента</span></div>
-    <div class="stat"><b>76</b><span>договоров из рекламы за два месяца</span></div>
+    <div class="stat"><b>80</b><span>договоров из рекламы за два месяца</span></div>
   </div>
 </div>
 </div>
@@ -200,8 +214,8 @@ footer p{margin:0;font-weight:500}
   <h2>Юридическая компания, Бишкек. Два месяца работы</h2>
   <div class="stats">
     <div class="stat"><b>439 235 сом</b><span>потрачено на рекламу</span></div>
-    <div class="stat"><b>5 325</b><span>заявок от клиентов</span></div>
-    <div class="stat"><b>2 577 203 сом</b><span>сумма заключённых договоров, 76 штук</span></div>
+    <div class="stat"><b>5 561</b><span>заявка от клиентов</span></div>
+    <div class="stat"><b>2 747 203 сом</b><span>сумма заключённых договоров, 80 штук</span></div>
   </div>
   <div class="case one">
     <div>
@@ -213,12 +227,56 @@ footer p{margin:0;font-weight:500}
       </ul>
     </div>
   </div>
-  <h3 class="tt">Скриншоты из рекламных кабинетов</h3>
+  <h3 class="tt">Примеры отчётов, которые вы будете получать</h3>
   <div class="shots">
     <figure>
-      <div class="shot"><img src="img/channels.png" alt="Строка сводной таблицы: реклама Meta, расход 439 235 сом, 5 325 заявок, 76 договоров, сумма договоров 2 577 203 сом" width="1374" height="68"></div>
-      <figcaption>Итог за два месяца из моей таблицы учёта: расход, заявки, договоры.</figcaption>
+      <div class="rep">
+        <h4>Отчёт по целевым заявкам: какая реклама приводит клиентов</h4>
+        <table class="rt">
+          <tr><th>Реклама</th><th>Расход, сом</th><th>Заявки</th><th class="k">Целевые</th><th>Цена целевой, сом</th><th>Договоры</th><th>Сумма договоров, сом</th></tr>
+          <tr><td>Права: «шансы обжаловать»</td><td>61 580</td><td>414</td><td class="k">176</td><td>350</td><td>18</td><td>590 001</td></tr>
+          <tr><td>Ролик «Нетрезвое вождение»</td><td>98 814</td><td>973</td><td class="k">325</td><td>304</td><td>15</td><td>568 400</td></tr>
+          <tr><td>Запрет въезда в РФ</td><td>9 650</td><td>1 134</td><td class="k">344</td><td>28</td><td>5</td><td>181 600</td></tr>
+          <tr><td>Взыскание долгов</td><td>26 541</td><td>252</td><td class="k">115</td><td>231</td><td>3</td><td>165 000</td></tr>
+          <tr><td>Права, баннер на кыргызском</td><td>32 076</td><td>321</td><td class="k">142</td><td>226</td><td>3</td><td>110 000</td></tr>
+          <tr><td>Пост «Лишение прав»</td><td>14 577</td><td>116</td><td class="k">48</td><td>304</td><td>5</td><td>106 202</td></tr>
+          <tr class="sum"><td>Вся реклама за два месяца</td><td>439 235</td><td>5 561</td><td class="k">1 996</td><td>220</td><td>80</td><td>2 747 203</td></tr>
+        </table>
+      </div>
+      <figcaption>Целевая заявка: человек с подходящим вопросом, готовый к консультации. Видно, что дешёвая заявка не всегда приносит договор.</figcaption>
     </figure>
+    <figure>
+      <div class="rep">
+        <h4>Отчёт по неделям: что принесла каждая неделя</h4>
+        <table class="rt">
+          <tr><th>Неделя с</th><th>Расход, сом</th><th>Заявки</th><th class="k">Целевые</th><th>Цена целевой, сом</th><th>Договоры</th><th>Сумма договоров, сом</th></tr>
+          <tr><td>5 октября</td><td>11 534</td><td>148</td><td class="k">72</td><td>160</td><td>11</td><td>300 002</td></tr>
+          <tr><td>12 октября</td><td>35 487</td><td>369</td><td class="k">145</td><td>245</td><td>13</td><td>351 601</td></tr>
+          <tr><td>19 октября</td><td>53 575</td><td>912</td><td class="k">245</td><td>219</td><td>10</td><td>327 800</td></tr>
+          <tr><td>26 октября</td><td>55 273</td><td>861</td><td class="k">212</td><td>261</td><td>9</td><td>380 000</td></tr>
+          <tr><td>2 ноября</td><td>62 404</td><td>657</td><td class="k">158</td><td>395</td><td>4</td><td>93 200</td></tr>
+          <tr><td>9 ноября</td><td>79 796</td><td>659</td><td class="k">228</td><td>350</td><td>16</td><td>607 200</td></tr>
+          <tr><td>16 ноября</td><td>95 216</td><td>882</td><td class="k">292</td><td>326</td><td>11</td><td>557 400</td></tr>
+          <tr><td>23 ноября</td><td>39 647</td><td>1 242</td><td class="k">723</td><td>55</td><td>9</td><td>412 450</td></tr>
+        </table>
+      </div>
+      <figcaption>Каждую неделю видно, сколько потрачено и что это принесло. Слабую неделю видно сразу, а не через месяц.</figcaption>
+    </figure>
+    <figure>
+      <div class="rep">
+        <h4>Отчёт по качеству заявок: что стало с 5 561 обращением</h4>
+        <div class="qual">
+          <div class="k"><span>Целевые</span><i style="width:100%"></i><b>1 996 · 36%</b></div>
+          <div><span>Не дозвонились</span><i style="width:90%"></i><b>1 805 · 32%</b></div>
+          <div><span>Нецелевые</span><i style="width:82%"></i><b>1 645 · 30%</b></div>
+          <div><span>Не обработаны</span><i style="width:6%"></i><b>115 · 2%</b></div>
+        </div>
+      </div>
+      <figcaption>Показывает, где теряются клиенты: в рекламе или уже в отделе продаж.</figcaption>
+    </figure>
+  </div>
+  <h3 class="tt">Скриншоты из рекламных кабинетов</h3>
+  <div class="shots">
     <figure>
       <div class="shot"><img src="img/meta.png" alt="Таблица кампаний в рекламном кабинете Meta: названия кампаний, статус «Активно», число переписок и охват" width="1416" height="230"></div>
       <figcaption>Рекламный кабинет Instagram и Facebook: мои кампании и число обращений.</figcaption>
