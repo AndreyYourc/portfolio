@@ -25,14 +25,12 @@
   } catch (e) {}
   document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(HELLO + tail); });
 
-  /* ===== Плавное появление блоков (класс js ставит короткий скрипт в начале страницы) ===== */
-  if (document.documentElement.classList.contains('js') && hasIO) {
-    window.__rv = true;
-    const show = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('in'); show.unobserve(e.target); }
-    }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
-    document.querySelectorAll('.rv').forEach(el => show.observe(el));
-  }
+  /* Картинки ниже первого экрана догружаем сразу после загрузки страницы, чтобы при прокрутке не было пустых рамок */
+  const warm = () => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
+  if (document.readyState === 'complete') setTimeout(warm, 400); else window.addEventListener('load', () => setTimeout(warm, 400));
+
+  /* На широком экране первый вопрос раскрыт, на телефоне все свёрнуты: так короче листать */
+  if (window.matchMedia && matchMedia('(min-width: 900px)').matches) { const d = document.querySelector('.faq details'); if (d) d.open = true; }
 
   /* ===== Заявка на расчёт ===== */
   const form = $('sheet');
@@ -94,7 +92,7 @@
       const once = new IntersectionObserver(es => {
         if (!es[0].isIntersecting) return;
         once.disconnect();
-        const from = 82, to = 50, dur = 1100, t0 = performance.now();
+        const from = 78, to = 50, dur = 900, t0 = performance.now();
         const tick = now => {
           if (touched) return;
           const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
