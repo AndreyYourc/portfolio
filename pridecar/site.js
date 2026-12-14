@@ -45,7 +45,7 @@
       if (model) shown.push('Автомобиль: ' + model);
       if (whenEl) shown.push('Когда: ' + whenEl.value);
       send.href = wa((shown.length ? 'Здравствуйте! Прошу рассчитать стоимость.\n' + shown.join('\n') : HELLO) + tail);
-      sum.textContent = shown.length ? shown.join('\n') : 'Пока ничего не отмечено. Можно отправить и так: уточним всё в чате.';
+      sum.textContent = shown.length ? shown.join('\n') : 'Пока ничего не отмечено. Можно отправить и так: остальное уточним в чате.';
     };
     form.addEventListener('input', update);
     form.addEventListener('change', update);
@@ -55,6 +55,19 @@
       if (box) { box.checked = true; update(); }
     }));
     update();
+  }
+
+  /* ===== Меню на телефоне: окно на весь экран ===== */
+  const menu = $('menu');
+  if (menu && typeof menu.showModal === 'function') {
+    const openBtn = $('menu-open');
+    openBtn.addEventListener('click', () => { menu.showModal(); document.documentElement.style.overflow = 'hidden'; });
+    $('menu-close').addEventListener('click', () => menu.close());
+    menu.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
+    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.close()));
+  } else if ($('menu-open')) {
+    /* очень старый браузер без окон: кнопка меню ведёт к ссылкам в подвале */
+    $('menu-open').addEventListener('click', () => { const f = document.querySelector('.foot'); if (f) f.scrollIntoView(); });
   }
 
   /* ===== Фото до и после =====
@@ -87,18 +100,18 @@
     ba.addEventListener('click', e => { touched = true; if (!knob.contains(e.target)) xFrom(e); });
     baRange.addEventListener('input', () => { touched = true; setX(+baRange.value); });
 
-    /* Одно движение на всю страницу: когда фото на экране и оба кадра загружены,
-       линия проходит от «до» к «после», и машина восстанавливается на глазах. Заодно видно, что линию можно двигать. */
+    /* Одно движение: когда до фото долистали и оба кадра загружены, линия проходит от «до» к середине.
+       Половина машины разбита, половина целая, и видно, что линию можно двигать. */
     if (!calm && hasIO) {
       const pics = [...ba.querySelectorAll('img')];
-      const ready = Promise.all(pics.map(i => (i.complete && i.naturalWidth) ? 1 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
+      const ready = () => Promise.all(pics.map(i => (i.complete && i.naturalWidth) ? 1 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
       const once = new IntersectionObserver(es => {
         if (!es[0].isIntersecting) return;
         once.disconnect();
         if (touched) return;
         setX(100);
-        Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(() => {
-          const from = 100, to = 32, dur = 1500, t0 = performance.now();
+        Promise.race([ready(), new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(() => {
+          const from = 100, to = 50, dur = 1500, t0 = performance.now();
           const tick = now => {
             if (touched) return;
             const k = Math.min(1, (now - t0) / dur), ease = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
@@ -106,13 +119,13 @@
             if (k < 1) requestAnimationFrame(tick);
           };
           requestAnimationFrame(tick);
-        }, 450));
-      }, { threshold: .35 });
+        }, 350));
+      }, { threshold: .45 });
       once.observe(ba);
     }
   }
 
-  /* ===== Меню подсвечивает текущий раздел, нижняя панель уходит там, где кнопки уже есть ===== */
+  /* ===== Меню в шапке подсвечивает раздел, до которого долистали ===== */
   if (hasIO) {
     const links = [...document.querySelectorAll('.nav a[href^="#"]')];
     const ids = [...new Set(links.map(a => a.getAttribute('href').slice(1)))].filter(id => $(id));
@@ -123,19 +136,13 @@
       }), { rootMargin: '-40% 0px -55% 0px' });
       document.querySelectorAll('main > section[id]').forEach(s => spy.observe(s));
     }
-    const dock = $('dock'), seen = {};
-    const hush = new IntersectionObserver(es => {
-      es.forEach(e => { seen[e.target.id] = e.isIntersecting; });
-      dock.classList.toggle('off', !!(seen.raschet || seen.final));
-    }, { rootMargin: '-25% 0px -25% 0px' });
-    ['raschet', 'final'].forEach(id => { if ($(id)) hush.observe($(id)); });
   }
 
   /* ===== Карусель видео ===== */
   const reel = $('reel');
   if (reel) {
     const prev = $('w-prev'), next = $('w-next');
-    const stepW = () => { const li = reel.querySelector('li'); return li ? li.getBoundingClientRect().width + 12 : 294; };
+    const stepW = () => { const li = reel.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
     const go = dir => reel.scrollBy({ left: dir * stepW() * 2, behavior: calm ? 'auto' : 'smooth' });
     const sync = () => {
       const max = reel.scrollWidth - reel.clientWidth;
