@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>PrideCar детейлинг Бишкек</title>
+<meta name="claude:search" content="Сайт детейлинг-центра и кузовного цеха PrideCar в Бишкеке. Посетитель листает короткие разделы через меню, смотрит услуги и карусель работ, отмечает нужные работы и свою машину в форме расчёта и отправляет готовую заявку в WhatsApp. Тёмная страница в чёрно-золотых цветах с интерактивным сравнением лака до и после полировки. Лендинг автосервиса: бронеплёнка, кузовной ремонт, полировка, шумоизоляция, тюнинг.">
+<meta name="description" content="PrideCar в Бишкеке: бронеплёнка, кузовной ремонт и покраска, удаление вмятин, полировка, шумоизоляция, тюнинг. Цену и срок называем до начала работ. Масалиева, 246а, ежедневно 10:00–20:00.">
+<meta property="og:title" content="PrideCar. Детейлинг и кузовной ремонт в Бишкеке">
+<meta property="og:description" content="Бронеплёнка, покраска, удаление вмятин, полировка, шумоизоляция, тюнинг. Цену и срок называем до начала работ.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sofia+Sans+Extra+Condensed:wght@600;800&family=Sofia+Sans:wght@400;500;700&display=swap">
+<style>
+:root{
+  /* План: два «цеха» страницы. Чёрный лак для витрины и работ, серый грунт и белая бумага для информации и заявки.
+     Золото бренда только на действиях. Заголовки: узкий плакатный капс. Всё выровнено по левому краю. */
+  --lak:#050506; --graphite:#17191c; --grunt:#e7e8e4; --paper:#fbfbf9; --ink:#121315;
+  --gold:#d6ad45; --gold-deep:#7d5f10; --mist:#a9acb1; --slate:#565a60;
+  --rule-d:rgba(255,255,255,.16); --rule-l:rgba(18,19,21,.16);
+  --display:"Sofia Sans Extra Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
+  --body:"Sofia Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  --gutter:clamp(16px,4.5vw,56px); --max:1180px; color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:14px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--lak);color:#fff;font:400 1.0625rem/1.55 var(--body)}
+h1,h2,h3{font-family:var(--display);font-weight:800;text-transform:uppercase;line-height:.92;letter-spacing:.01em;margin:0;text-wrap:balance;overflow-wrap:break-word}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:10px 1.3em;font:700 1.0625rem/1.2 var(--body);text-align:center;text-decoration:none;border:2px solid transparent;border-radius:3px;cursor:pointer}
+.btn-gold{background:var(--gold);color:#111}.btn-gold:hover{background:#e4c063}
+.btn-line{border-color:currentColor}.btn-line:hover{background:rgba(127,127,127,.18)}
+.btn-ink{background:#111;color:#fff}.btn-ink:hover{background:#2a2c30}
+@media (min-width:900px){html{scroll-padding-top:84px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"AutoBodyShop","name":"PrideCar","description":"Детейлинг-центр и кузовной цех в Бишкеке: бронеплёнка, кузовной ремонт и покраска, удаление вмятин, полировка, шумоизоляция, тюнинг.","telephone":"+996501991100","address":{"@type":"PostalAddress","streetAddress":"ул. Абсамата Масалиева, 246а","addressLocality":"Бишкек","postalCode":"720047","addressCountry":"KG"},"geo":{"@type":"GeoCoordinates","latitude":42.836296,"longitude":74.543652},"openingHours":"Mo-Su 10:00-20:00","sameAs":["https://www.instagram.com/pridecar_detailing/"]}
+</script>
+</head>
+<body>
+
+<style>
+.prog{position:fixed;top:0;left:0;right:0;height:3px;z-index:40;background:var(--gold);transform:scaleX(0);transform-origin:0 50%;pointer-events:none}
+.bar{position:sticky;top:0;z-index:20;background:var(--lak);border-bottom:1px solid var(--rule-d);transition:transform .26s ease}
+.bar.up{transform:translateY(-101%)}
+.bar-in{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:16px}
+.mark{grid-column:1;grid-row:1;justify-self:start;padding:15px 0 9px;font:800 1.95rem/1 var(--display);letter-spacing:.07em;text-transform:uppercase;text-decoration:none}
+.bar-tel{grid-column:2;grid-row:1;font-weight:700;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bar-cta{display:none;min-height:44px}
+.nav{grid-column:1 / -1;grid-row:2;display:flex;gap:4px;min-width:0;overflow-x:auto;margin-inline:calc(var(--gutter)*-1);padding:0 var(--gutter) 10px;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{flex:none;padding:7px 12px;border-radius:3px;color:var(--mist);font-size:.9375rem;font-weight:500;text-decoration:none;white-space:nowrap}
+.nav a:hover{color:#fff}
+.nav a[aria-current="true"]{background:var(--gold);color:#111}
+@media (min-width:900px){
+  .bar.up{transform:none}
+  .bar-in{grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:24px;min-height:62px}
+  .mark,.bar-tel,.nav{grid-column:auto;grid-row:auto}
+  .mark{padding:0}
+  .nav{margin:0;padding:0;justify-content:center;overflow:visible}
+  .bar-cta{display:inline-flex}
+}
+</style>
+<div class="prog" id="prog" aria-hidden="true"></div>
+<header class="bar" id="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top">PrideCar</a>
+    <nav class="nav" id="nav" aria-label="Разделы сайта">
+      <a href="#uslugi">Услуги</a>
+      <a href="#kak">Как работаем</a>
+      <a href="#raschet">Расчёт</a>
+      <a href="#raboty">Работы</a>
+      <a href="#kontakty">Контакты</a>
+    </nav>
+    <a class="bar-tel" href="tel:+996501991100">+996 501 991 100</a>
+    <a class="btn btn-gold bar-cta" href="#raschet">Рассчитать стоимость</a>
+  </div>
+</header>
+
+<main id="top">
+
+<style>
+.hero{background:var(--lak);overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1fr)}
+.hero-head{display:grid;gap:18px;align-content:start;padding:clamp(24px,6vw,56px) var(--gutter) 22px}
+.hero-more{display:grid;gap:18px;align-content:start;padding:20px var(--gutter) 32px}
+.hero h1{font-size:clamp(3.4rem,17vw,6.6rem)}
+.hero h1 span{display:block}
+.lead{margin:0;max-width:33em;color:#dcdde0;font-size:1.125rem}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px}
+.cta-row .btn{flex:1 1 230px}
+.facts{list-style:none;margin:2px 0 0;padding:0;display:grid;gap:7px;color:var(--mist);font-size:.9375rem}
+.facts li{position:relative;padding-left:20px}
+.facts li::before{content:"";position:absolute;left:0;top:.7em;width:10px;height:2px;background:var(--gold)}
+.stage{margin:0;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.view{position:relative;height:270px;touch-action:pan-y;cursor:ew-resize;--x:42%;user-select:none;-webkit-user-select:none}
+.view canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.cut{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--gold);pointer-events:none}
+.knob{position:absolute;top:50%;left:50%;width:46px;height:46px;margin:-23px 0 0 -23px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 7px rgba(214,173,69,.2)}
+.view:has(#sweep:focus-visible) .knob{outline:3px solid #fff;outline-offset:4px}
+.tag{position:absolute;bottom:12px;padding:5px 10px;font-size:.8125rem;font-weight:700;background:rgba(5,5,6,.72);border:1px solid var(--rule-d);border-radius:3px;pointer-events:none}
+.tag-b{left:var(--gutter)}.tag-a{right:var(--gutter)}
+.sweep input{position:absolute;left:0;bottom:0;width:100%;height:2px;margin:0;opacity:0;pointer-events:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stage figcaption{padding:10px var(--gutter) 0;color:var(--mist);font-size:.8125rem}
+@media (min-width:600px){.view{height:320px}}
+@media (min-width:1040px){
+  .hero-grid{--inner:calc(var(--max) - 2*var(--gutter));grid-template-columns:minmax(var(--gutter),1fr) minmax(0,calc(var(--inner)*.56)) minmax(0,calc(var(--inner)*.44)) minmax(var(--gutter),1fr);grid-template-rows:auto 1fr}
+  .hero h1{font-size:clamp(5rem,8.6vw,7.8rem)}
+  .hero-head{grid-column:2;grid-row:1;padding:clamp(40px,5.4vw,76px) 40px 0 0}
+  .hero-more{grid-column:2;grid-row:2;padding:28px 40px 72px 0}
+  .stage{grid-column:3 / 5;grid-row:1 / 3}
+  .view{height:auto;min-height:540px}
+  .view canvas{-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 24%);mask-image:linear-gradient(90deg,transparent 0,#000 24%)}
+  .tag-b{left:20px}.tag-a{right:20px}
+  .stage figcaption{padding:10px 20px 18px}
+}
+</style>
+<section class="hero" id="nachalo">
+  <div class="hero-grid">
+    <div class="hero-head">
+      <h1><span>Машина как с&nbsp;завода.</span> <span>И&nbsp;останется такой.</span></h1>
+      <p class="lead">PrideCar — детейлинг-центр и кузовной цех в Бишкеке. Бронеплёнка, покраска, вмятины, полировка, шумоизоляция, тюнинг. Цену и срок называем до начала работ.</p>
+    </div>
+    <figure class="stage">
+      <div class="view" id="stage">
+        <canvas id="lak" aria-hidden="true"></canvas>
+        <div class="cut" aria-hidden="true"><span class="knob"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+        <span class="tag tag-b">До полировки</span>
+        <span class="tag tag-a">После</span>
+        <label class="sweep"><span class="sr">Граница между лаком до и после полировки</span><input type="range" id="sweep" min="0" max="100" step="1" value="42"></label>
+      </div>
+      <figcaption>Иллюстрация: лак под лампами студии до и после полировки. Потяните золотую границу.</figcaption>
+    </figure>
+    <div class="hero-more">
+      <div class="cta-row">
+        <a class="btn btn-gold" href="#raschet">Рассчитать стоимость</a>
+        <a class="btn btn-line js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Написать в WhatsApp</a>
+      </div>
+      <ul class="facts">
+        <li>Больше 5 лет на рынке</li>
+        <li>Работаем ежедневно с 10:00 до 20:00</li>
+        <li>Улица Масалиева, 246а, жилмассив Арча-Бешик</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+.svc{background:var(--grunt);color:var(--ink);color-scheme:light;padding:clamp(42px,8vw,92px) 0}
+.svc :focus-visible{outline-color:var(--ink)}
+.svc h2{font-size:clamp(2.6rem,10.5vw,5rem);margin-bottom:clamp(22px,4.5vw,44px)}
+.sit{display:grid;gap:34px 40px}
+.sit-block{min-width:0;border-top:4px solid var(--ink);padding-top:14px}
+.sit-block h3{font-size:clamp(1.9rem,7vw,2.25rem);line-height:1}
+.sit-note{margin:6px 0 8px;color:var(--slate);font-size:.9375rem}
+.svc-list{list-style:none;margin:0;padding:0}
+.svc-list li{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 14px;padding:13px 0;border-top:1px solid var(--rule-l)}
+.svc-list h4{margin:0;font:700 1.125rem/1.25 var(--body)}
+.svc-list p{margin:3px 0 0;color:#2b2e32;font-size:.9375rem;line-height:1.4}
+.svc-go{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border:2px solid var(--ink);border-radius:3px;font-weight:700;font-size:.9375rem;text-decoration:none;white-space:nowrap}
+.svc-go:hover{background:var(--ink);color:#fff}
+@media (min-width:900px){
+  .sit{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .svc-list li{grid-template-columns:minmax(0,1fr)}
+  .svc-go{justify-self:start;min-height:40px}
+}
+</style>
+<section class="svc" id="uslugi">
+  <div class="wrap">
+    <h2>С чем к нам приезжают</h2>
+    <div class="sit">
+      <article class="sit-block">
+        <h3>Новая машина</h3>
+        <p class="sit-note">Чтобы она дольше выглядела как из салона.</p>
+        <ul class="svc-list">
+          <li>
+            <div><h4>Бронеплёнка</h4><p>Защищает от сколов, царапин, песка и реагентов. Весь кузов или зоны риска.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Бронеплёнка" aria-label="Узнать цену на бронеплёнку">Узнать цену</a>
+          </li>
+          <li>
+            <div><h4>Тонировка</h4><p>Меньше солнца в салоне и чужих взглядов.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Тонировка" aria-label="Узнать цену на тонировку">Узнать цену</a>
+          </li>
+        </ul>
+      </article>
+      <article class="sit-block">
+        <h3>После ДТП, вмятины, царапины</h3>
+        <p class="sit-note">Чтобы ремонта не было видно.</p>
+        <ul class="svc-list">
+          <li>
+            <div><h4>Кузовной ремонт и покраска</h4><p>Рихтовка, сварка, покраска в цвет. Слой краски подбираем под заводской.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Кузовной ремонт и покраска" aria-label="Узнать цену на кузовной ремонт и покраску">Узнать цену</a>
+          </li>
+          <li>
+            <div><h4>Удаление вмятин без покраски</h4><p>Технология PDR: заводская краска остаётся на месте.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Удаление вмятин без покраски" aria-label="Узнать цену на удаление вмятин">Узнать цену</a>
+          </li>
+          <li>
+            <div><h4>Полировка</h4><p>Убираем паутинку, мелкие царапины и матовость.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Полировка" aria-label="Узнать цену на полировку">Узнать цену</a>
+          </li>
+        </ul>
+      </article>
+      <article class="sit-block">
+        <h3>Хочу тише, ярче, по-своему</h3>
+        <p class="sit-note">Машина в порядке, хочется сделать её своей.</p>
+        <ul class="svc-list">
+          <li>
+            <div><h4>Шумоизоляция</h4><p>Меньше гула от дороги и колёс.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Шумоизоляция" aria-label="Узнать цену на шумоизоляцию">Узнать цену</a>
+          </li>
+          <li>
+            <div><h4>Смена цвета плёнкой</h4><p>Мат, глянец, хамелеон. Заводской цвет можно вернуть.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Смена цвета плёнкой" aria-label="Узнать цену на смену цвета плёнкой">Узнать цену</a>
+          </li>
+          <li>
+            <div><h4>Тюнинг и перетяжка салона</h4><p>Обвесы, салон, проекты под ключ.</p></div>
+            <a class="svc-go" href="#raschet" data-svc="Тюнинг или перетяжка салона" aria-label="Узнать цену на тюнинг и перетяжку салона">Узнать цену</a>
+          </li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<style>
+.how{background:var(--graphite);padding:clamp(40px,7vw,84px) 0}
+.how h2{font-size:clamp(2.5rem,10vw,4.4rem);margin-bottom:26px}
+.steps{list-style:none;margin:0;padding:0;display:grid;gap:22px 34px;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem minmax(0,1fr);column-gap:14px;row-gap:2px;align-content:start}
+.steps li::before{content:counter(s);grid-row:1 / span 2;font:800 3.5rem/.82 var(--display);color:var(--gold)}
+.steps h3{font:700 1.125rem/1.25 var(--body);text-transform:none;letter-spacing:0}
+.steps p{margin:0;grid-column:2;color:#cbcdd1;font-size:.9375rem;line-height:1.45}
+@media (min-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:980px){
+  .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .steps li{grid-template-columns:minmax(0,1fr);row-gap:8px}
+  .steps li::before{grid-row:auto}
+  .steps p{grid-column:1}
+}
+</style>
+<section class="how" id="kak">
+  <div class="wrap">
+    <h2>Как проходит работа</h2>
+    <ol class="steps">
+      <li>
+        <h3>Пишете или приезжаете</h3>
+        <p>Напишите марку и задачу или приезжайте на осмотр.</p>
+      </li>
+      <li>
+        <h3>Называем цену и срок</h3>
+        <p>До начала работ. Сумму и дату выдачи пишем в заказ-наряд.</p>
+      </li>
+      <li>
+        <h3>Показываем этапы</h3>
+        <p>Присылаем фото в WhatsApp: что разобрали, что сделали.</p>
+      </li>
+      <li>
+        <h3>Принимаете машину</h3>
+        <p>Осматриваете результат под лампами вместе с мастером.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<style>
+.calc{background:var(--grunt);color:var(--ink);color-scheme:light;padding:clamp(42px,8vw,92px) 0}
+.calc :focus-visible{outline-color:var(--ink)}
+.calc-grid{display:grid;gap:24px}
+.calc h2{font-size:clamp(2.6rem,10.5vw,5rem)}
+.calc-intro p{margin:14px 0 0;max-width:30em}
+.calc-intro .hint{color:var(--slate);font-size:.9375rem}
+.sheet{display:grid;gap:22px;background:var(--paper);border:1px solid var(--rule-l);border-top:6px solid var(--ink);padding:clamp(18px,4.5vw,34px);box-shadow:0 22px 44px -28px rgba(18,19,21,.5)}
+.sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding-bottom:12px;border-bottom:1px dashed rgba(18,19,21,.45)}
+.sheet-head strong{font:800 2rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.sheet-head span{color:var(--slate);font-size:.875rem}
+.sheet fieldset{border:0;margin:0;padding:0;min-width:0}
+.sheet legend,.field label{display:block;padding:0;margin-bottom:10px;font-weight:700}
+.pick{display:flex;flex-wrap:wrap;gap:8px}
+.pick label{position:relative;flex:1 1 auto;cursor:pointer}
+.pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.pick span{display:block;padding:11px 13px;text-align:center;font-weight:500;background:#fff;border:2px solid var(--ink);border-radius:3px}
+.pick input:checked + span{background:var(--ink);color:#fff}
+.pick input:focus-visible + span{outline:3px solid var(--ink);outline-offset:3px}
+.field input{width:100%;padding:14px 12px;font:500 1.0625rem/1.3 var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:3px}
+.field input::placeholder{color:#8a8d92}
+.sum{display:block;padding:13px 15px;background:var(--grunt);font-size:.9375rem;white-space:pre-line}
+.sheet-send{width:100%}
+.or{margin:-6px 0 0;text-align:center;color:var(--slate)}
+.or a{color:var(--ink);font-weight:700;white-space:nowrap}
+@media (min-width:900px){
+  .calc-grid{grid-template-columns:minmax(0,.78fr) minmax(0,1fr);gap:60px;align-items:start}
+  .calc-intro{position:sticky;top:100px}
+}
+</style>
+<section class="calc" id="raschet">
+  <div class="wrap calc-grid">
+    <div class="calc-intro">
+      <h2>Расчёт стоимости</h2>
+      <p>Отметьте, что нужно сделать, и укажите машину. Заявка откроется в WhatsApp уже заполненной.</p>
+      <p class="hint">Пришлите в чат 3–4 фото машины, так цена будет точнее.</p>
+    </div>
+    <form class="sheet" id="sheet" novalidate>
+      <div class="sheet-head"><strong>Заявка на расчёт</strong><span>PrideCar, Масалиева, 246а</span></div>
+      <fieldset>
+        <legend>1. Что нужно сделать</legend>
+        <div class="pick">
+          <label><input type="checkbox" id="svc-1" name="svc" value="Бронеплёнка"><span>Бронеплёнка</span></label>
+          <label><input type="checkbox" id="svc-2" name="svc" value="Кузовной ремонт и покраска"><span>Кузовной ремонт, покраска</span></label>
+          <label><input type="checkbox" id="svc-3" name="svc" value="Удаление вмятин без покраски"><span>Вмятины без покраски</span></label>
+          <label><input type="checkbox" id="svc-4" name="svc" value="Полировка"><span>Полировка</span></label>
+          <label><input type="checkbox" id="svc-5" name="svc" value="Шумоизоляция"><span>Шумоизоляция</span></label>
+          <label><input type="checkbox" id="svc-6" name="svc" value="Смена цвета плёнкой"><span>Смена цвета</span></label>
+          <label><input type="checkbox" id="svc-7" name="svc" value="Тонировка"><span>Тонировка</span></label>
+          <label><input type="checkbox" id="svc-8" name="svc" value="Тюнинг или перетяжка салона"><span>Тюнинг, салон</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="car">2. Марка, модель и год</label>
+        <input type="text" id="car" name="car" autocomplete="off" placeholder="Например, Toyota Camry 2021">
+      </div>
+      <fieldset>
+        <legend>3. Когда планируете</legend>
+        <div class="pick">
+          <label><input type="radio" id="when-1" name="when" value="как можно скорее"><span>Как можно скорее</span></label>
+          <label><input type="radio" id="when-2" name="when" value="в течение месяца"><span>В течение месяца</span></label>
+          <label><input type="radio" id="when-3" name="when" value="пока узнаю цену"><span>Пока узнаю цену</span></label>
+        </div>
+      </fieldset>
+      <output class="sum" id="sum" for="car">Пока ничего не отмечено. Можно отправить и так: уточним всё в чате.</output>
+      <a class="btn btn-gold sheet-send" id="send" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Отправить заявку в WhatsApp</a>
+      <p class="or">Или позвоните: <a href="tel:+996501991100">+996 501 991 100</a></p>
+    </form>
+  </div>
+</section>
+
+<style>
+.works{background:var(--lak);padding:clamp(42px,8vw,92px) 0}
+.works-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px}
+.works h2{font-size:clamp(2.6rem,10.5vw,5rem)}
+.arrows{display:flex;gap:8px;padding-bottom:4px}
+.arrows button{width:48px;height:48px;padding:0;display:grid;place-items:center;background:transparent;color:#fff;border:2px solid var(--rule-d);border-radius:50%;cursor:pointer}
+.arrows button:hover:not(:disabled){border-color:var(--gold);color:var(--gold)}
+.arrows button:disabled{opacity:.32;cursor:default}
+.works-lead{margin:12px 0 20px;max-width:36em;color:var(--mist)}
+.reel{list-style:none;display:flex;gap:14px;margin:0 calc(var(--gutter)*-1);padding:4px var(--gutter) 14px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--gutter);scrollbar-width:thin;scrollbar-color:#3a3d42 transparent}
+.reel li{flex:0 0 min(80%,330px);min-width:0;scroll-snap-align:start}
+.reel a{display:grid;grid-template-rows:auto 1fr auto;gap:10px;height:100%;min-height:232px;padding:20px 20px 18px;background:var(--graphite);border-top:3px solid var(--gold);text-decoration:none}
+.reel a:hover{background:#202327}
+.reel h3{font-size:clamp(1.9rem,7.5vw,2.4rem)}
+.reel p{margin:0;color:#cbcdd1;font-size:.9375rem;line-height:1.45}
+.see{color:var(--gold);font-weight:700;font-size:.9375rem;text-decoration:underline;text-underline-offset:4px}
+</style>
+<section class="works" id="raboty">
+  <div class="wrap">
+    <div class="works-head">
+      <h2>Работы</h2>
+      <div class="arrows">
+        <button type="button" id="w-prev" aria-label="Предыдущая работа"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" id="w-next" aria-label="Следующая работа"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+    </div>
+    <p class="works-lead">Проекты снимаем на видео и выкладываем в Instagram. Листайте в сторону.</p>
+    <ul class="reel" id="reel" aria-label="Работы PrideCar">
+      <li><a href="https://www.instagram.com/p/DX-JKV0tUGN/">
+        <h3>BMW. Тюнинг под ключ</h3>
+        <p>Премиальные обвесы, полный комплекс кузовных и малярных работ, оклейка в эксклюзивный цвет.</p>
+        <span class="see">Смотреть в Instagram</span>
+      </a></li>
+      <li><a href="https://www.instagram.com/p/DgIR-afhKi2/">
+        <h3>Mercedes-Benz GLE. Новый цвет</h3>
+        <p>Кузов в переливающемся зелёном цвете.</p>
+        <span class="see">Смотреть в Instagram</span>
+      </a></li>
+      <li><a href="https://www.instagram.com/p/DfhmrgNBKQM/">
+        <h3>BMW. Бронеплёнка на кузов</h3>
+        <p>Защита лакокрасочного покрытия от сколов и царапин.</p>
+        <span class="see">Смотреть в Instagram</span>
+      </a></li>
+      <li><a href="https://www.instagram.com/p/DfAISE_ha-u/">
+        <h3>Полное восстановление кузова</h3>
+        <p>Кузов восстановлен полностью, автомобиль снова выглядит как с завода.</p>
+        <span class="see">Смотреть в Instagram</span>
+      </a></li>
+      <li><a href="https://www.instagram.com/p/DPomlxVCEeG/">
+        <h3>Проверка бронеплёнки на прочность</h3>
+        <p>Проверили плёнку на прочность. Она выдержала.</p>
+        <span class="see">Смотреть в Instagram</span>
+      </a></li>
+    </ul>
+  </div>
+</section>
+
+<style>
+.info{background:var(--paper);color:var(--ink);color-scheme:light;padding:clamp(42px,8vw,92px) 0}
+.info :focus-visible{outline-color:var(--ink)}
+.info-grid{display:grid;gap:40px}
+.info h2{font-size:clamp(2.5rem,10vw,4.4rem);margin-bottom:18px}
+.where dl{margin:0 0 20px;border-top:1px solid var(--rule-l)}
+.where dl div{display:grid;gap:2px;padding:12px 0;border-bottom:1px solid var(--rule-l)}
+.where dt{color:var(--slate);font-size:.9375rem}
+.where dd{margin:0;font-weight:500;font-variant-numeric:tabular-nums}
+.where-btns{display:flex;flex-wrap:wrap;gap:12px}
+.where-btns .btn{flex:1 1 180px}
+.faq{border-top:1px solid var(--rule-l)}
+.faq details{border-bottom:1px solid var(--rule-l)}
+.faq summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:14px;padding:15px 0;font-weight:700;line-height:1.3;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"";width:16px;height:16px;background:linear-gradient(var(--ink),var(--ink)) center/16px 2px no-repeat,linear-gradient(var(--ink),var(--ink)) center/2px 16px no-repeat;transition:transform .2s ease}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 16px;max-width:38em;color:#2b2e32}
+@media (min-width:560px){.where dl div{grid-template-columns:minmax(0,11em) minmax(0,1fr);gap:14px}}
+@media (min-width:900px){.info-grid{grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:64px}}
+</style>
+<section class="info" id="kontakty">
+  <div class="wrap info-grid">
+    <div class="where">
+      <h2>Адрес и время работы</h2>
+      <dl>
+        <div><dt>Адрес</dt><dd>Бишкек, ул. Абсамата Масалиева, 246а. Жилмассив Арча-Бешик, первый этаж</dd></div>
+        <div><dt>Время работы</dt><dd>Ежедневно с 10:00 до 20:00</dd></div>
+        <div><dt>Телефон и WhatsApp</dt><dd><a href="tel:+996501991100">+996 501 991 100</a></dd></div>
+        <div><dt>Оплата</dt><dd>Наличные, карта, перевод, QR-код</dd></div>
+      </dl>
+      <div class="where-btns">
+        <a class="btn btn-ink" href="https://2gis.kg/bishkek/firm/70000001103679409">Открыть в 2ГИС</a>
+        <a class="btn btn-line" href="https://www.instagram.com/pridecar_detailing/">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <h2>Частые вопросы</h2>
+      <div class="faq">
+        <details open>
+          <summary>Сколько это стоит?</summary>
+          <p>Цена зависит от машины и объёма работ. Напишите марку и что нужно сделать: менеджер назовёт стоимость в WhatsApp. Окончательную сумму подтверждаем после осмотра, до начала работ.</p>
+        </details>
+        <details>
+          <summary>Сколько времени займёт?</summary>
+          <p>Срок называем до начала работ и записываем в заказ-наряд.</p>
+        </details>
+        <details>
+          <summary>Можно сначала приехать и показать машину?</summary>
+          <p>Да. Мы работаем ежедневно с 10:00 до 20:00, мастер осмотрит машину на месте.</p>
+        </details>
+        <details>
+          <summary>Сколько служит бронеплёнка?</summary>
+          <p>От 5 до 10 лет: зависит от плёнки и ухода за машиной.</p>
+        </details>
+        <details>
+          <summary>Как можно оплатить?</summary>
+          <p>Наличными, картой, переводом или по QR-коду. Есть рассрочка без процентов, условия уточняйте у менеджера.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.last{background:var(--gold);color:#111;color-scheme:light;padding:clamp(40px,7vw,84px) 0}
+.last :focus-visible{outline-color:#111}
+.last h2{font-size:clamp(3rem,12.5vw,6.4rem);max-width:11em}
+.last p{margin:14px 0 22px;max-width:32em;font-weight:500}
+.last .cta-row .btn{flex:0 1 300px}
+</style>
+<section class="last" id="final">
+  <div class="wrap">
+    <h2>Узнайте цену для своей машины</h2>
+    <p>Напишите марку и что нужно сделать. Отвечаем ежедневно с 10:00 до 20:00.</p>
+    <div class="cta-row">
+      <a class="btn btn-ink" href="#raschet">Рассчитать стоимость</a>
+      <a class="btn btn-line js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Написать в WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<style>
+.foot{background:var(--lak);color:var(--mist);font-size:.875rem;padding:24px 0}
+.foot p{margin:0}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:10px;padding:10px var(--gutter) calc(10px + env(safe-area-inset-bottom,0px));background:#09090b;border-top:1px solid var(--rule-d);transition:transform .26s ease}
+.dock.off{transform:translateY(110%)}
+.dock .btn{min-height:48px;padding:8px .5em;font-size:1rem}
+body{padding-bottom:calc(69px + env(safe-area-inset-bottom,0px))}
+@media (min-width:900px){.dock{display:none}body{padding-bottom:0}}
+</style>
+<footer class="foot">
+  <div class="wrap"><p>© 2026 PrideCar. Детейлинг-центр и кузовной цех. Бишкек, ул. Абсамата Масалиева, 246а.</p></div>
+</footer>
+<nav class="dock" id="dock" aria-label="Быстрые действия">
+  <a class="btn btn-gold" href="#raschet">Рассчитать стоимость</a>
+  <a class="btn btn-line js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">WhatsApp</a>
+</nav>
+
+<script>
+(() => {
+  /* ===== Настройки. Номер WhatsApp меняется здесь и подставляется во все кнопки ===== */
+  const WHATSAPP = '996501991100';
+  const HELLO = 'Здравствуйте! Хочу узнать стоимость работ для своей машины.';
+
+  const wa = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = id => document.getElementById(id);
+
+  /* Метка источника: если на сайт пришли по ссылке с utm_source, она попадёт в текст заявки */
+  let tail = '';
+  try {
+    const q = new URLSearchParams(location.search);
+    const src = (q.get('utm_source') || '').slice(0, 40), camp = (q.get('utm_campaign') || '').slice(0, 60);
+    if (src) tail = '\nИсточник: ' + src + (camp ? ' / ' + camp : '');
+  } catch (e) {}
+  document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(HELLO + tail); });
+
+  /* ===== Заявка на расчёт ===== */
+  const form = $('sheet'), send = $('send'), sum = $('sum'), car = $('car');
+  const update = () => {
+    const svc = [...form.querySelectorAll('input[name="svc"]:checked')].map(i => i.value);
+    const model = car.value.trim().slice(0, 80);
+    const whenEl = form.querySelector('input[name="when"]:checked');
+    const shown = [];
+    if (svc.length) shown.push('Услуги: ' + svc.join(', '));
+    if (model) shown.push('Автомобиль: ' + model);
+    if (whenEl) shown.push('Когда: ' + whenEl.value);
+    send.href = wa((shown.length ? 'Здравствуйте! Прошу рассчитать стоимость.\n' + shown.join('\n') : HELLO) + tail);
+    sum.textContent = shown.length ? shown.join('\n') : 'Пока ничего не отмечено. Можно отправить и так: уточним всё в чате.';
+  };
+  form.addEventListener('input', update);
+  form.addEventListener('change', update);
+  form.addEventListener('submit', e => { e.preventDefault(); send.focus(); });
+  document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => {
+    const box = [...form.querySelectorAll('input[name="svc"]')].find(i => i.value === a.dataset.svc);
+    if (box) { box.checked = true; update(); }
+  }));
+  update();
+
+  /* ===== Листание: полоса прогресса, шапка прячется при прокрутке вниз, меню подсвечивает раздел ===== */
+  const bar = $('bar'), prog = $('prog'), nav = $('nav'), dock = $('dock');
+  let lastY = window.scrollY, tick = false, lock = 0;
+  const onScroll = () => {
+    tick = false;
+    const y = window.scrollY, max = document.documentElement.scrollHeight - window.innerHeight;
+    prog.style.transform = 'scaleX(' + (max > 0 ? Math.max(0, Math.min(1, y / max)) : 0).toFixed(4) + ')';
+    if (performance.now() > lock && Math.abs(y - lastY) > 6) bar.classList.toggle('up', y > lastY && y > 160);
+    if (Math.abs(y - lastY) > 6) lastY = y;
+  };
+  window.addEventListener('scroll', () => { if (!tick) { tick = true; requestAnimationFrame(onScroll); } }, { passive: true });
+  window.addEventListener('resize', onScroll);
+  onScroll();
+  document.querySelectorAll('a[href^="#"]').forEach(a => a.addEventListener('click', () => {
+    if (a.getAttribute('href') !== '#top') { bar.classList.add('up'); lock = performance.now() + 1100; }
+  }));
+
+  if ('IntersectionObserver' in window) {
+    const links = [...nav.querySelectorAll('a')];
+    const mark = id => {
+      links.forEach(a => {
+        const on = a.getAttribute('href') === '#' + id;
+        if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
+        if (on && nav.scrollWidth > nav.clientWidth) nav.scrollTo({ left: a.getBoundingClientRect().left - nav.getBoundingClientRect().left + nav.scrollLeft - 16, behavior: 'auto' });
+      });
+    };
+    const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) mark(e.target.id); }), { rootMargin: '-40% 0px -55% 0px' });
+    ['nachalo', 'uslugi', 'kak', 'raschet', 'raboty', 'kontakty', 'final'].forEach(id => spy.observe($(id)));
+
+    /* Нижняя панель не нужна там, где те же кнопки уже есть в разделе */
+    const seen = {};
+    const hush = new IntersectionObserver(es => {
+      es.forEach(e => { seen[e.target.id] = e.isIntersecting; });
+      dock.classList.toggle('off', !!(seen.raschet || seen.final));
+    }, { rootMargin: '0px 0px -22% 0px' });
+    hush.observe($('raschet')); hush.observe($('final'));
+  }
+
+  /* ===== Карусель работ ===== */
+  const reel = $('reel'), prev = $('w-prev'), next = $('w-next');
+  const stepW = () => { const li = reel.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
+  const go = dir => reel.scrollBy({ left: dir * stepW(), behavior: calm ? 'auto' : 'smooth' });
+  const sync = () => {
+    prev.disabled = reel.scrollLeft < 8;
+    next.disabled = reel.scrollLeft > reel.scrollWidth - reel.clientWidth - 8;
+  };
+  prev.addEventListener('click', () => go(-1));
+  next.addEventListener('click', () => go(1));
+  reel.addEventListener('scroll', () => requestAnimationFrame(sync), { passive: true });
+  reel.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  });
+  window.addEventListener('resize', sync);
+  sync();
+
+  /* ===== Лак под лампами: до и после полировки ===== */
+  const stage = $('stage'), cv = $('lak'), range = $('sweep');
+  const ctx = cv.getContext('2d');
+  let bef = null, aft = null, raf = 0, pos = 42;
+
+  const lamps = (w, h) => {
+    const cell = w * 0.34, out = [];
+    const P = (u, v) => { const s = 1 / (1 + 0.42 * v); return [w * 0.62 + (u - 1.2) * cell * s + v * w * 0.035, h * 0.86 - (1 - s) * h, s]; };
+    for (let j = 0; j < 4; j++) for (let i = -1; i < 4; i++) {
+      const a = P(i, j), b = P(i + 0.78, j), c = P(i + 0.78, j + 0.62), d = P(i, j + 0.62);
+      out.push({ pts: [a, b, c, d], cx: (a[0] + b[0] + c[0] + d[0]) / 4, cy: (a[1] + b[1] + c[1] + d[1]) / 4, s: (a[2] + c[2]) / 2, size: b[0] - a[0] });
+    }
+    return out;
+  };
+
+  const paint = (clean, w, h, dpr) => {
+    const c = document.createElement('canvas');
+    c.width = Math.round(w * dpr); c.height = Math.round(h * dpr);
+    const g = c.getContext('2d');
+    g.scale(dpr, dpr);
+    g.fillStyle = '#050506'; g.fillRect(0, 0, w, h);
+    const list = lamps(w, h);
+    for (const L of list) {
+      const [a, b, cc, d] = L.pts, far = 0.42 + 0.58 * L.s;
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(cc[0], cc[1]); g.lineTo(d[0], d[1]); g.closePath();
+      g.shadowColor = clean ? 'rgba(255,255,255,' + (0.5 * far).toFixed(3) + ')' : 'rgba(255,246,230,' + (0.9 * far).toFixed(3) + ')';
+      g.shadowBlur = (clean ? 9 : 30) * dpr * (0.55 + 0.6 * L.s);
+      const gr = g.createLinearGradient(0, a[1], 0, d[1]);
+      if (clean) { gr.addColorStop(0, 'rgba(255,255,255,' + (0.98 * far).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(222,232,255,' + (0.84 * far).toFixed(3) + ')'); }
+      else { gr.addColorStop(0, 'rgba(255,248,236,' + (0.44 * far).toFixed(3) + ')'); gr.addColorStop(1, 'rgba(255,248,236,' + (0.3 * far).toFixed(3) + ')'); }
+      g.fillStyle = gr; g.fill();
+    }
+    g.shadowBlur = 0; g.shadowColor = 'transparent';
+    if (!clean) {
+      let seed = 20261214;
+      const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      g.lineCap = 'round';
+      for (const L of list) {
+        const n = Math.round(190 * L.s), R = L.size * 1.9, r0 = L.size * 0.22;
+        g.save(); g.translate(L.cx, L.cy); g.scale(1, 0.5);
+        for (let k = 0; k < n; k++) {
+          const r = r0 + rnd() * R, a0 = rnd() * Math.PI * 2, len = 0.12 + rnd() * 0.8;
+          const al = 0.6 * Math.pow(1 - (r - r0) / R, 1.6) * (0.35 + 0.65 * rnd()) * (0.45 + 0.55 * L.s);
+          g.strokeStyle = 'rgba(255,244,224,' + al.toFixed(3) + ')'; g.lineWidth = 0.8;
+          g.beginPath(); g.arc(0, 0, r, a0, a0 + len); g.stroke();
+        }
+        g.restore();
+      }
+      for (let k = 0; k < 36; k++) {
+        const x = rnd() * w, y = h * (0.22 + rnd() * 0.7), an = rnd() * Math.PI, ln = 18 + rnd() * 84;
+        g.strokeStyle = 'rgba(255,255,255,' + (0.05 + rnd() * 0.1).toFixed(3) + ')'; g.lineWidth = 0.7;
+        g.beginPath(); g.moveTo(x, y); g.lineTo(x + Math.cos(an) * ln, y + Math.sin(an) * ln); g.stroke();
+      }
+    }
+    return c;
+  };
+
+  const draw = () => {
+    if (!bef) return;
+    const t = pos / 100, x = Math.round(cv.width * t);
+    ctx.drawImage(bef, 0, 0);
+    if (cv.width - x > 0) ctx.drawImage(aft, x, 0, cv.width - x, cv.height, x, 0, cv.width - x, cv.height);
+    stage.style.setProperty('--x', (t * 100).toFixed(2) + '%');
+  };
+
+  let lastW = 0, lastH = 0;
+  const build = () => {
+    const r = stage.getBoundingClientRect(), w = Math.round(r.width), h = Math.round(r.height);
+    if (!w || !h || (w === lastW && h === lastH)) return;
+    lastW = w; lastH = h;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    bef = paint(false, w, h, dpr); aft = paint(true, w, h, dpr);
+    draw();
+  };
+
+  const stop = () => { if (raf) cancelAnimationFrame(raf); raf = 0; };
+  const fromPointer = e => {
+    const r = stage.getBoundingClientRect();
+    pos = Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100));
+    range.value = Math.round(pos);
+    draw();
+  };
+  /* Мышь двигает границу сразу. Палец двигает её только при движении вбок, чтобы не мешать листать страницу */
+  let drag = false, pend = null;
+  const grab = e => { drag = true; pend = null; stop(); try { stage.setPointerCapture(e.pointerId); } catch (err) {} };
+  stage.addEventListener('pointerdown', e => {
+    if (e.pointerType === 'mouse') { grab(e); fromPointer(e); }
+    else pend = { x: e.clientX, y: e.clientY };
+  });
+  stage.addEventListener('pointermove', e => {
+    if (pend && !drag) {
+      const dx = Math.abs(e.clientX - pend.x), dy = Math.abs(e.clientY - pend.y);
+      if (dx > 8 && dx > dy) grab(e); else if (dy > 10) pend = null;
+    }
+    if (drag) fromPointer(e);
+  });
+  stage.addEventListener('pointerup', e => { if (pend && !drag) { stop(); fromPointer(e); } drag = false; pend = null; });
+  ['pointercancel', 'lostpointercapture'].forEach(n => stage.addEventListener(n, () => { drag = false; pend = null; }));
+  range.addEventListener('input', () => { stop(); pos = +range.value; draw(); });
+
+  build();
+  if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(build)).observe(stage);
+  else window.addEventListener('resize', build);
+
+  /* Один проход лампы при загрузке: граница идёт справа налево и открывает отполированный лак */
+  if (!calm) {
+    const from = 94, to = 42, dur = 1800, t0 = performance.now() + 350;
+    pos = from; range.value = from; draw();
+    const step = now => {
+      const p = Math.max(0, Math.min(1, (now - t0) / dur)), e = 1 - Math.pow(1 - p, 3);
+      pos = from + (to - from) * e; range.value = Math.round(pos); draw();
+      raf = p < 1 ? requestAnimationFrame(step) : 0;
+    };
+    raf = requestAnimationFrame(step);
+  }
+})();
+</script>
+</body>
+</html>
