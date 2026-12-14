@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>PrideCar детейлинг Бишкек</title>
-<meta name="claude:search" content="Сайт детейлинг-центра и кузовного цеха PrideCar в Бишкеке. Посетитель видит реальные фото машины до и после ремонта, смотрит видео работ, отмечает нужные услуги и свою машину в форме расчёта и отправляет готовую заявку в WhatsApp. Тёмная страница в чёрно-золотых цветах с крупными плакатными заголовками. Лендинг автосервиса: бронеплёнка, кузовной ремонт, полировка, шумоизоляция, тюнинг.">
+<meta name="claude:search" content="Сайт детейлинг-центра и кузовного цеха PrideCar в Бишкеке. Посетитель видит реальные фото машины до и после ремонта, смотрит видео работ, отмечает нужные услуги и свою машину в форме расчёта и отправляет готовую заявку в WhatsApp. Тёмная страница в чёрно-золотых цветах с винно-красными полосами и крупными плакатными заголовками. Лендинг автосервиса: бронеплёнка, кузовной ремонт, полировка, шумоизоляция, тюнинг.">
 <meta name="description" content="PrideCar в Бишкеке: бронеплёнка, кузовной ремонт и покраска, удаление вмятин, полировка, шумоизоляция, тюнинг. Цену и срок называем до начала работ. Масалиева, 246а, ежедневно 10:00–20:00.">
 <meta name="theme-color" content="#050506">
 <meta property="og:title" content="PrideCar. Детейлинг и кузовной ремонт в Бишкеке">
@@ -20,9 +20,12 @@
 <style>
 :root{
   /* План: два «цеха» страницы. Чёрный лак для витрины и видео, серый грунт и белая бумага для информации и заявки.
-     Золото бренда только на действиях. Заголовки: узкий плакатный капс. Всё выровнено по левому краю. */
-  --lak:#050506; --graphite:#17191c; --grunt:#e7e8e4; --paper:#fbfbf9; --ink:#121315;
+     Золото бренда только на действиях. Третий цвет винный, от красных полос на вывеске PrideCar:
+     им залиты полосы «Как проходит работа» и финальная, отмечен выбор в заявке и состояние «До».
+     Заголовки: узкий плакатный капс. Всё выровнено по левому краю. */
+  --lak:#050506; --graphite:#17191c; --grunt:#eae7e1; --paper:#fbfaf7; --ink:#121315;
   --gold:#d6ad45; --gold-deep:#7d5f10; --mist:#a9acb1; --slate:#565a60;
+  --wine:#5b1121; --blush:#eedcd9; --flare:#c8102e;
   --rule-d:rgba(255,255,255,.16); --rule-l:rgba(18,19,21,.16);
   --display:"Sofia Sans Extra Condensed","Arial Narrow","Roboto Condensed",Impact,sans-serif;
   --body:"Sofia Sans","Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
@@ -50,7 +53,7 @@ img{max-width:100%}
 <body>
 
 <style>
-.bar{position:sticky;top:0;z-index:20;background:var(--lak);border-bottom:1px solid var(--rule-d)}
+.bar{position:sticky;top:0;z-index:20;background:var(--lak);border-bottom:2px solid var(--flare)}
 .bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:240px;background:var(--lak)}
 .bar-in{display:flex;align-items:center;gap:22px;min-height:54px}
 .mark{margin-right:auto;font:800 1.85rem/1 var(--display);letter-spacing:.07em;text-transform:uppercase;text-decoration:none}
@@ -118,13 +121,13 @@ img{max-width:100%}
 .ba-in{position:relative;width:100%;aspect-ratio:695 / 869;margin-top:-15.5%}
 .ba-in img{position:absolute;inset:0;display:block;width:100%;height:100%;pointer-events:none}
 .ba-before{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
-.ba-plate{position:absolute;left:0;top:49.9%;width:54.6%;height:11.2%;display:flex;flex-direction:column;justify-content:center;gap:2px;padding-left:16px;padding-left:clamp(12px,4.6cqw,22px);background:var(--lak);border-top:3px solid var(--gold);font:800 1.3rem/1 var(--display);font-size:clamp(1.05rem,6.2cqw,1.9rem);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
-.ba-plate small{font:400 .8125rem/1.15 var(--body);letter-spacing:0;text-transform:none;color:var(--mist)}
+.ba-plate{position:absolute;left:0;top:49.9%;width:54.6%;height:11.2%;display:flex;flex-direction:column;justify-content:center;gap:2px;padding-left:16px;padding-left:clamp(12px,4.6cqw,22px);background:var(--wine);border-top:3px solid var(--gold);font:800 1.3rem/1 var(--display);font-size:clamp(1.05rem,6.2cqw,1.9rem);letter-spacing:.03em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.ba-plate small{font:400 .8125rem/1.15 var(--body);letter-spacing:0;text-transform:none;color:var(--blush)}
 .ba-side{position:absolute;inset:0;pointer-events:none}
 .ba-side.b{clip-path:inset(0 calc(100% - var(--x)) 0 0)}
 .ba-side.a{clip-path:inset(0 0 0 var(--x))}
 .ba-lab{position:absolute;top:12px;padding:6px 11px 5px;font:800 1.25rem/1 var(--display);letter-spacing:.05em;text-transform:uppercase}
-.ba-side.b .ba-lab{left:12px;background:var(--lak);color:var(--gold)}
+.ba-side.b .ba-lab{left:12px;background:var(--wine);color:#fff}
 .ba-side.a .ba-lab{right:12px;background:var(--gold);color:#111}
 .ba-line{position:absolute;top:0;bottom:0;left:var(--x);width:2px;margin-left:-1px;background:var(--gold);pointer-events:none}
 .ba-knob{position:absolute;top:36%;left:var(--x);width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 0 0 7px rgba(5,5,6,.35);touch-action:none;cursor:ew-resize}
@@ -268,13 +271,13 @@ img{max-width:100%}
 </section>
 
 <style>
-.how{background:var(--graphite);padding:clamp(40px,7vw,84px) 0}
+.how{background:var(--wine);padding:clamp(40px,7vw,84px) 0}
 .how h2{font-size:clamp(2.5rem,10vw,4.4rem);margin-bottom:26px}
 .steps{list-style:none;margin:0;padding:0;display:grid;gap:22px 34px;counter-reset:s}
 .steps li{counter-increment:s;display:grid;grid-template-columns:2.4rem minmax(0,1fr);column-gap:14px;row-gap:2px;align-content:start}
 .steps li::before{content:counter(s);grid-row:1 / span 2;font:800 3.5rem/.82 var(--display);color:var(--gold)}
 .steps h3{font:700 1.125rem/1.25 var(--body);text-transform:none;letter-spacing:0}
-.steps p{margin:0;grid-column:2;color:#cbcdd1;font-size:.9375rem;line-height:1.45}
+.steps p{margin:0;grid-column:2;color:var(--blush);font-size:.9375rem;line-height:1.45}
 @media (min-width:600px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (min-width:980px){
   .steps{grid-template-columns:repeat(4,minmax(0,1fr))}
@@ -314,7 +317,7 @@ img{max-width:100%}
 .calc h2{font-size:clamp(2.6rem,10.5vw,5rem)}
 .calc-intro p{margin:14px 0 0;max-width:30em}
 .calc-intro .hint{color:var(--slate);font-size:.9375rem}
-.sheet{display:grid;gap:22px;background:var(--paper);border:1px solid var(--rule-l);border-top:6px solid var(--ink);padding:clamp(18px,4.5vw,34px)}
+.sheet{display:grid;gap:22px;background:var(--paper);border:1px solid var(--rule-l);border-top:6px solid var(--wine);padding:clamp(18px,4.5vw,34px)}
 .sheet-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:6px 16px;padding-bottom:12px;border-bottom:1px dashed rgba(18,19,21,.45)}
 .sheet-head strong{font:800 2rem/1 var(--display);text-transform:uppercase;letter-spacing:.01em}
 .sheet-head span{color:var(--slate);font-size:.875rem}
@@ -324,7 +327,7 @@ img{max-width:100%}
 .pick label{position:relative;flex:1 1 auto;cursor:pointer}
 .pick input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
 .pick span{display:block;padding:11px 13px;text-align:center;background:#fff;border:2px solid var(--ink);border-radius:3px}
-.pick input:checked + span{background:var(--ink);color:#fff}
+.pick input:checked + span{background:var(--wine);border-color:var(--wine);color:#fff}
 .pick input:focus-visible + span{outline:3px solid var(--ink);outline-offset:3px}
 .field input{width:100%;padding:14px 12px;font:400 1.0625rem/1.3 var(--body);color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:3px}
 .field input::placeholder{color:#8a8d92}
@@ -529,10 +532,9 @@ img{max-width:100%}
 </section>
 
 <style>
-.last{background:var(--gold);color:#111;color-scheme:light;padding:clamp(40px,7vw,84px) 0}
-.last :focus-visible{outline-color:#111}
+.last{background:var(--wine);padding:clamp(40px,7vw,84px) 0}
 .last h2{font-size:clamp(3rem,12.5vw,6.4rem);max-width:11em}
-.last p{margin:14px 0 22px;max-width:32em}
+.last p{margin:14px 0 22px;max-width:32em;color:var(--blush)}
 .last .cta-row .btn{flex:0 1 300px}
 </style>
 <section class="last" id="final">
@@ -540,7 +542,7 @@ img{max-width:100%}
     <h2>Узнайте цену для своей машины</h2>
     <p>Напишите марку и что нужно сделать. Отвечаем ежедневно с 10:00 до 20:00.</p>
     <div class="cta-row">
-      <a class="btn btn-ink" href="#raschet">Рассчитать стоимость</a>
+      <a class="btn btn-gold" href="#raschet">Рассчитать стоимость</a>
       <a class="btn btn-line js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Написать в WhatsApp</a>
     </div>
   </div>
