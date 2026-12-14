@@ -1,0 +1,170 @@
+(() => {
+  /* ===== Настройки. Номер WhatsApp меняется здесь и подставляется во все кнопки ===== */
+  const WHATSAPP = '996501991100';
+  const LIVE = 'https://andreyyourchenko.com/pridecar/';
+  const HELLO = document.body.dataset.hello || 'Здравствуйте! Хочу узнать стоимость работ для своей машины.';
+
+  const wa = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
+  const $ = id => document.getElementById(id);
+  const calm = !!(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  const framed = window.self !== window.top;
+  const hasIO = 'IntersectionObserver' in window;
+
+  /* В предпросмотре внутри Claude страницы услуг открываются на живом сайте: там между файлами не походить */
+  if (framed) document.querySelectorAll('a[href]').forEach(a => {
+    const h = a.getAttribute('href');
+    if (/^[a-z-]+\.html(#[\w-]*)?$/.test(h)) a.href = LIVE + h;
+  });
+
+  /* Метка источника: если на сайт пришли по ссылке с utm_source, она попадёт в текст заявки */
+  let tail = '';
+  try {
+    const q = new URLSearchParams(location.search);
+    const src = (q.get('utm_source') || '').slice(0, 40), camp = (q.get('utm_campaign') || '').slice(0, 60);
+    if (src) tail = '\nИсточник: ' + src + (camp ? ' / ' + camp : '');
+  } catch (e) {}
+  document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(HELLO + tail); });
+
+  /* ===== Плавное появление блоков (класс js ставит короткий скрипт в начале страницы) ===== */
+  if (document.documentElement.classList.contains('js') && hasIO) {
+    window.__rv = true;
+    const show = new IntersectionObserver(es => es.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('in'); show.unobserve(e.target); }
+    }), { rootMargin: '0px 0px -8% 0px', threshold: .08 });
+    document.querySelectorAll('.rv').forEach(el => show.observe(el));
+  }
+
+  /* ===== Заявка на расчёт ===== */
+  const form = $('sheet');
+  if (form) {
+    const send = $('send'), sum = $('sum'), car = $('car');
+    const update = () => {
+      const svc = [...form.querySelectorAll('input[name="svc"]:checked')].map(i => i.value);
+      const model = car.value.trim().slice(0, 80);
+      const whenEl = form.querySelector('input[name="when"]:checked');
+      const shown = [];
+      if (svc.length) shown.push('Услуги: ' + svc.join(', '));
+      if (model) shown.push('Автомобиль: ' + model);
+      if (whenEl) shown.push('Когда: ' + whenEl.value);
+      send.href = wa((shown.length ? 'Здравствуйте! Прошу рассчитать стоимость.\n' + shown.join('\n') : HELLO) + tail);
+      sum.textContent = shown.length ? shown.join('\n') : 'Пока ничего не отмечено. Можно отправить и так: уточним всё в чате.';
+    };
+    form.addEventListener('input', update);
+    form.addEventListener('change', update);
+    form.addEventListener('submit', e => { e.preventDefault(); send.focus(); });
+    document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => {
+      const box = [...form.querySelectorAll('input[name="svc"]')].find(i => i.value === a.dataset.svc);
+      if (box) { box.checked = true; update(); }
+    }));
+    update();
+  }
+
+  /* ===== Фото до и после =====
+     Линию можно тянуть за круг и за любое место фото, мышью и пальцем.
+     Обычное касание переносит линию в эту точку. Вертикальный свайп по фото листает страницу как обычно. */
+  const ba = $('ba');
+  if (ba) {
+    const knob = $('ba-knob'), baRange = $('ba-range');
+    const setX = p => { p = Math.max(0, Math.min(100, p)); ba.style.setProperty('--x', p.toFixed(2) + '%'); baRange.value = Math.round(p); };
+    const xFrom = e => { const r = ba.getBoundingClientRect(); if (r.width) setX((e.clientX - r.left) / r.width * 100); };
+    let pid = null, pulling = false, x0 = 0, y0 = 0, touched = false;
+    const take = e => { pulling = true; try { ba.setPointerCapture(e.pointerId); } catch (err) {} };
+    ba.addEventListener('pointerdown', e => {
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
+      touched = true;
+      pid = e.pointerId; x0 = e.clientX; y0 = e.clientY; pulling = false;
+      const onKnob = knob.contains(e.target);
+      if (e.pointerType === 'mouse' || onKnob) { e.preventDefault(); take(e); if (!onKnob) xFrom(e); }
+    });
+    ba.addEventListener('pointermove', e => {
+      if (e.pointerId !== pid) return;
+      if (!pulling) {
+        const dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+        if (dx < 8 || dx < dy) return;
+        take(e);
+      }
+      xFrom(e);
+    });
+    ['pointerup', 'pointercancel'].forEach(n => ba.addEventListener(n, e => { if (e.pointerId === pid) { pid = null; pulling = false; } }));
+    ba.addEventListener('click', e => { touched = true; if (!knob.contains(e.target)) xFrom(e); });
+    baRange.addEventListener('input', () => { touched = true; setX(+baRange.value); });
+
+    /* Один раз, когда фото появляется на экране, линия плавно открывает результат: так видно, что её можно двигать */
+    if (!calm && hasIO) {
+      const once = new IntersectionObserver(es => {
+        if (!es[0].isIntersecting) return;
+        once.disconnect();
+        const from = 82, to = 50, dur = 1100, t0 = performance.now();
+        const tick = now => {
+          if (touched) return;
+          const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
+          setX(from + (to - from) * ease);
+          if (k < 1) requestAnimationFrame(tick);
+        };
+        setX(from); requestAnimationFrame(tick);
+      }, { threshold: .4 });
+      once.observe(ba);
+    }
+  }
+
+  /* ===== Меню подсвечивает текущий раздел, нижняя панель уходит там, где кнопки уже есть ===== */
+  if (hasIO) {
+    const links = [...document.querySelectorAll('.nav a[href^="#"]')];
+    const ids = [...new Set(links.map(a => a.getAttribute('href').slice(1)))].filter(id => $(id));
+    if (ids.length) {
+      const spy = new IntersectionObserver(es => es.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => { if (a.getAttribute('href') === '#' + e.target.id) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+      }), { rootMargin: '-40% 0px -55% 0px' });
+      document.querySelectorAll('main > section[id]').forEach(s => spy.observe(s));
+    }
+    const dock = $('dock'), seen = {};
+    const hush = new IntersectionObserver(es => {
+      es.forEach(e => { seen[e.target.id] = e.isIntersecting; });
+      dock.classList.toggle('off', !!(seen.raschet || seen.final));
+    }, { rootMargin: '-25% 0px -25% 0px' });
+    ['raschet', 'final'].forEach(id => { if ($(id)) hush.observe($(id)); });
+  }
+
+  /* ===== Карусель видео ===== */
+  const reel = $('reel');
+  if (reel) {
+    const prev = $('w-prev'), next = $('w-next');
+    const stepW = () => { const li = reel.querySelector('li'); return li ? li.getBoundingClientRect().width + 12 : 294; };
+    const go = dir => reel.scrollBy({ left: dir * stepW() * 2, behavior: calm ? 'auto' : 'smooth' });
+    const sync = () => {
+      const max = reel.scrollWidth - reel.clientWidth;
+      prev.disabled = reel.scrollLeft < 8;
+      next.disabled = reel.scrollLeft > max - 8;
+      prev.parentElement.style.visibility = max < 8 ? 'hidden' : '';
+    };
+    prev.addEventListener('click', () => go(-1));
+    next.addEventListener('click', () => go(1));
+    let syncing = false;
+    reel.addEventListener('scroll', () => { if (!syncing) { syncing = true; requestAnimationFrame(() => { syncing = false; sync(); }); } }, { passive: true });
+    window.addEventListener('resize', sync);
+    sync();
+  }
+
+  /* ===== Видео прямо на сайте =====
+     На своём домене ролик открывается в окне поверх страницы (встроенный плеер Instagram).
+     В предпросмотре внутри Claude чужие окна запрещены, поэтому там ссылка просто ведёт в Instagram. */
+  const player = $('player');
+  if (player && !framed && typeof player.showModal === 'function') {
+    const box = $('player-box');
+    const closePlayer = () => { box.textContent = ''; if (player.open) player.close(); };
+    document.querySelectorAll('.js-vid').forEach(a => a.addEventListener('click', e => {
+      e.preventDefault();
+      const f = document.createElement('iframe');
+      f.src = 'https://www.instagram.com/reel/' + a.dataset.code + '/embed/';
+      f.title = a.dataset.title; f.allow = 'autoplay; encrypted-media; picture-in-picture'; f.allowFullscreen = true;
+      box.textContent = ''; box.appendChild(f);
+      $('player-title').textContent = a.dataset.title;
+      $('player-link').href = a.href;
+      player.showModal();
+    }));
+    $('player-x').addEventListener('click', closePlayer);
+    player.addEventListener('click', e => { if (e.target === player) closePlayer(); });
+    player.addEventListener('close', () => { box.textContent = ''; });
+  }
+})();
