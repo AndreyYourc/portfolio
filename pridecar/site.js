@@ -87,20 +87,27 @@
     ba.addEventListener('click', e => { touched = true; if (!knob.contains(e.target)) xFrom(e); });
     baRange.addEventListener('input', () => { touched = true; setX(+baRange.value); });
 
-    /* Один раз, когда фото появляется на экране, линия плавно открывает результат: так видно, что её можно двигать */
+    /* Одно движение на всю страницу: когда фото на экране и оба кадра загружены,
+       линия проходит от «до» к «после», и машина восстанавливается на глазах. Заодно видно, что линию можно двигать. */
     if (!calm && hasIO) {
+      const pics = [...ba.querySelectorAll('img')];
+      const ready = Promise.all(pics.map(i => (i.complete && i.naturalWidth) ? 1 : new Promise(r => { i.addEventListener('load', r, { once: true }); i.addEventListener('error', r, { once: true }); })));
       const once = new IntersectionObserver(es => {
         if (!es[0].isIntersecting) return;
         once.disconnect();
-        const from = 78, to = 50, dur = 900, t0 = performance.now();
-        const tick = now => {
-          if (touched) return;
-          const k = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - k, 3);
-          setX(from + (to - from) * ease);
-          if (k < 1) requestAnimationFrame(tick);
-        };
-        setX(from); requestAnimationFrame(tick);
-      }, { threshold: .4 });
+        if (touched) return;
+        setX(100);
+        Promise.race([ready, new Promise(r => setTimeout(r, 2500))]).then(() => setTimeout(() => {
+          const from = 100, to = 32, dur = 1500, t0 = performance.now();
+          const tick = now => {
+            if (touched) return;
+            const k = Math.min(1, (now - t0) / dur), ease = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+            setX(from + (to - from) * ease);
+            if (k < 1) requestAnimationFrame(tick);
+          };
+          requestAnimationFrame(tick);
+        }, 450));
+      }, { threshold: .35 });
       once.observe(ba);
     }
   }
