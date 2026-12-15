@@ -32,8 +32,26 @@
   /* На широком экране первый вопрос раскрыт, на телефоне все свёрнуты: так короче листать */
   if (window.matchMedia && matchMedia('(min-width: 900px)').matches) { const d = document.querySelector('.faq details'); if (d) d.open = true; }
 
-  /* ===== Заявка на расчёт ===== */
-  const form = $('sheet');
+  /* ===== Свет в боксе: первый экран главной =====
+     Пока кадр грузится, в темноте видна только вывеска. Когда кадр готов, лампы включаются (см. @keyframes lamp). */
+  const scene = document.querySelector('.scene');
+  if (scene) {
+    const pic = scene.querySelector('.scene-pic img');
+    let lit = false;
+    const light = () => { if (!lit) { lit = true; scene.classList.add('on'); } };
+    if (calm || !pic) light();
+    else {
+      const ready = () => setTimeout(light, 420);
+      if (pic.complete && pic.naturalWidth) ready(); else { pic.addEventListener('load', ready, { once: true }); pic.addEventListener('error', light, { once: true }); }
+      setTimeout(light, 3200);
+    }
+  }
+
+  /* ===== Заявка на расчёт: окно поверх страницы =====
+     Любая кнопка «Узнать цену» открывает окно на том месте, где человек сейчас. Кнопка с data-svc сразу отмечает услугу.
+     Если браузер не умеет окна, кнопка остаётся обычной ссылкой в WhatsApp. */
+  const form = $('sheet'), priceBox = $('price');
+  const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
   if (form) {
     const send = $('send'), sum = $('sum'), car = $('car');
     const update = () => {
@@ -50,21 +68,56 @@
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     form.addEventListener('submit', e => { e.preventDefault(); send.focus(); });
-    document.querySelectorAll('[data-svc]').forEach(a => a.addEventListener('click', () => {
-      const box = [...form.querySelectorAll('input[name="svc"]')].find(i => i.value === a.dataset.svc);
-      if (box) { box.checked = true; update(); }
-    }));
+    car.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); car.blur(); } });
     update();
+    if (priceBox && typeof priceBox.showModal === 'function') {
+      const openPrice = svc => {
+        if (svc) { const box = [...form.querySelectorAll('input[name="svc"]')].find(i => i.value === svc); if (box) { box.checked = true; update(); } }
+        const m = $('menu'); if (m && m.open) m.close();
+        if (!priceBox.open) { priceBox.showModal(); lock(true); }
+        const top = form.querySelector('.price-body'); form.scrollTop = 0; if (top) top.scrollTop = 0;
+      };
+      document.querySelectorAll('.js-price').forEach(a => {
+        a.setAttribute('role', 'button'); a.setAttribute('aria-haspopup', 'dialog');
+        a.addEventListener('click', e => { e.preventDefault(); openPrice(a.dataset.svc || ''); });
+      });
+      $('price-x').addEventListener('click', () => priceBox.close());
+      priceBox.addEventListener('click', e => { if (e.target === priceBox) priceBox.close(); });
+      priceBox.addEventListener('close', () => lock(false));
+    } else {
+      document.querySelectorAll('.js-price').forEach(a => { a.href = wa(HELLO + tail); });
+    }
+  }
+
+  /* ===== «Что с машиной?»: три ответа на одном месте ===== */
+  const tabBtns = [...document.querySelectorAll('.tabs [role="tab"]')];
+  if (tabBtns.length) {
+    const pans = tabBtns.map(b => $(b.getAttribute('aria-controls')));
+    const pick = (i, focus) => {
+      tabBtns.forEach((b, k) => { const on = k === i; b.setAttribute('aria-selected', on ? 'true' : 'false'); b.tabIndex = on ? 0 : -1; pans[k].hidden = !on; pans[k].classList.toggle('is-in', on); });
+      if (focus) tabBtns[i].focus();
+    };
+    tabBtns.forEach((b, i) => {
+      b.addEventListener('click', () => pick(i));
+      b.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (d) { e.preventDefault(); pick((i + d + tabBtns.length) % tabBtns.length, true); }
+      });
+    });
+    pans.forEach((p, k) => { p.hidden = k !== 0; });
+    /* ссылка вида #pan-tuning открывает нужный ответ */
+    const fromHash = () => { const k = pans.findIndex(p => '#' + p.id === location.hash); if (k >= 0) pick(k); };
+    fromHash(); window.addEventListener('hashchange', fromHash);
   }
 
   /* ===== Меню на телефоне: окно на весь экран ===== */
   const menu = $('menu');
   if (menu && typeof menu.showModal === 'function') {
     const openBtn = $('menu-open');
-    openBtn.addEventListener('click', () => { menu.showModal(); document.documentElement.style.overflow = 'hidden'; });
+    openBtn.addEventListener('click', () => { menu.showModal(); lock(true); });
     $('menu-close').addEventListener('click', () => menu.close());
-    menu.addEventListener('close', () => { document.documentElement.style.overflow = ''; });
-    menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.close()));
+    menu.addEventListener('close', () => { if (!(priceBox && priceBox.open)) lock(false); });
+    menu.querySelectorAll('a:not(.js-price)').forEach(a => a.addEventListener('click', () => menu.close()));
   } else if ($('menu-open')) {
     /* очень старый браузер без окон: кнопка меню ведёт к ссылкам в подвале */
     $('menu-open').addEventListener('click', () => { const f = document.querySelector('.foot'); if (f) f.scrollIntoView(); });
@@ -138,25 +191,25 @@
     }
   }
 
-  /* ===== Карусель видео ===== */
-  const reel = $('reel');
-  if (reel) {
-    const prev = $('w-prev'), next = $('w-next');
-    const stepW = () => { const li = reel.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
-    const go = dir => reel.scrollBy({ left: dir * stepW() * 2, behavior: calm ? 'auto' : 'smooth' });
+  /* ===== Ленты машин и видео: на телефоне листают пальцем, на широком экране есть стрелки ===== */
+  document.querySelectorAll('.arrows[data-for]').forEach(box => {
+    const rail = $(box.dataset.for); if (!rail) return;
+    const [prev, next] = box.querySelectorAll('button');
+    const stepW = () => { const li = rail.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
+    const go = dir => rail.scrollBy({ left: dir * stepW() * 2, behavior: calm ? 'auto' : 'smooth' });
     const sync = () => {
-      const max = reel.scrollWidth - reel.clientWidth;
-      prev.disabled = reel.scrollLeft < 8;
-      next.disabled = reel.scrollLeft > max - 8;
-      prev.parentElement.style.visibility = max < 8 ? 'hidden' : '';
+      const max = rail.scrollWidth - rail.clientWidth;
+      prev.disabled = rail.scrollLeft < 8;
+      next.disabled = rail.scrollLeft > max - 8;
+      box.style.visibility = max < 8 ? 'hidden' : '';
     };
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
     let syncing = false;
-    reel.addEventListener('scroll', () => { if (!syncing) { syncing = true; requestAnimationFrame(() => { syncing = false; sync(); }); } }, { passive: true });
+    rail.addEventListener('scroll', () => { if (!syncing) { syncing = true; requestAnimationFrame(() => { syncing = false; sync(); }); } }, { passive: true });
     window.addEventListener('resize', sync);
     sync();
-  }
+  });
 
   /* ===== Видео прямо на сайте =====
      На своём домене ролик открывается в окне поверх страницы (встроенный плеер Instagram).

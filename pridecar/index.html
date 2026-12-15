@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>PrideCar: покраска, детейлинг и тюнинг в Бишкеке</title>
-<meta name="claude:search" content="Сайт детейлинг-центра и кузовного цеха PrideCar в Бишкеке. Три истории машин из бокса: Changan Q05 после ДТП с фото до и после, бронеплёнка, которую царапали щёткой, и Mercedes GLE в плёнке-хамелеоне. Видео работ, полный список услуг, заявка на расчёт в WhatsApp. Тёмная страница в духе журнала: чёрный фон, узкая антиква в заголовках, золото вывески, кадры из бокса.">
+<meta name="claude:search" content="Сайт детейлинг-центра и кузовного цеха PrideCar в Бишкеке. Первый экран: зелёный BMW Z4 под светящейся вывеской PRIDECAR DETAILING, заголовок написан прямо на полу бокса. Галерея машин из бокса, три ответа на вопрос «Что с машиной?» (помяли, потускнела, надоела) с фото до и после Changan Q05, видео работ, заявка на расчёт в WhatsApp, адрес и часы. Чёрный, графит и золото вывески, широкий гротеск.">
 <meta name="description" content="PrideCar в Бишкеке: кузовной ремонт и покраска, детейлинг, тюнинг, бронеплёнка, шумоизоляция. Цену и срок называем до начала работ. Масалиева, 246а, каждый день 10:00–20:00.">
 <meta name="theme-color" content="#0a0a0a">
 <meta property="og:title" content="PrideCar: покраска, детейлинг и тюнинг в Бишкеке">
@@ -19,6 +19,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" href="img/favicon.png">
 <link rel="apple-touch-icon" href="img/touch.png">
+<script>document.documentElement.className='js'</script>
 <link rel="stylesheet" href="site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "AutoBodyShop", "name": "PrideCar", "description": "Детейлинг-центр и кузовной цех в Бишкеке: покраска и кузовной ремонт, детейлинг, тюнинг, бронеплёнка, шумоизоляция.", "telephone": "+996501991100", "address": {"@type": "PostalAddress", "streetAddress": "ул. Абсамата Масалиева, 246а", "addressLocality": "Бишкек", "postalCode": "720047", "addressCountry": "KG"}, "geo": {"@type": "GeoCoordinates", "latitude": 42.836296, "longitude": 74.543652}, "openingHours": "Mo-Su 10:00-20:00", "sameAs": ["https://www.instagram.com/pridecar_detailing/"]}</script>
 </head>
@@ -30,6 +31,7 @@
 <symbol id="i-play" viewBox="0 0 24 24"><path d="M9 6.5v11l9-5.5z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M6.6 4h3l1.5 4-2 1.5a11 11 0 005.4 5.4l1.5-2 4 1.5v3a2 2 0 01-2.2 2A16 16 0 014.6 6.2 2 2 0 016.6 4z"/></symbol>
 <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="i-wa" viewBox="0 0 24 24"><path d="M4 20l1.3-4.3A8 8 0 1 1 8.4 19L4 20z"/><path d="M9 9.2c0 3 2.6 5.6 5.6 5.6"/></symbol>
 </defs></svg>
 <header class="bar">
   <div class="wrap bar-in">
@@ -42,7 +44,7 @@
       <a href="#kontakty">Контакты</a>
     </nav>
     <a class="bar-tel" href="tel:+996501991100">+996 501 991 100</a>
-    <a class="btn btn-gold btn-s" href="#raschet">Узнать цену</a>
+    <a class="btn btn-gold btn-s js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Узнать цену</a>
     <button type="button" class="menu-btn" id="menu-open" aria-haspopup="dialog" aria-controls="menu" aria-label="Открыть меню"><i></i></button>
   </div>
 </header>
@@ -58,7 +60,7 @@
     <li><a href="#kontakty">Контакты</a></li>
   </ul>
   <div class="menu-foot">
-    <a class="btn btn-gold" href="#raschet">Узнать цену</a>
+    <a class="btn btn-gold js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Узнать цену</a>
     <a class="btn btn-line js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Написать в WhatsApp</a>
     <p><a href="tel:+996501991100">+996 501 991 100</a><span>Бишкек, Масалиева, 246а. Каждый день с 10:00 до 20:00</span></p>
   </div>
@@ -66,50 +68,66 @@
 
 <main id="top">
 
-<section class="cover" id="nachalo">
-  <div class="wrap cover-grid">
-    <div class="cover-head">
-      <p class="dateline"><span>Бишкек, Арча-Бешик</span><span>Ежедневно 10–20</span></p>
-      <h1 class="d-xl"><span>Уйдёте</span> <span>с парковки</span> <span>и обернётесь</span></h1>
-    </div>
-    <figure class="cover-pic">
-      <div class="plate"><img src="img/cover.webp" width="1170" height="1540" alt="Серый BMW пятой серии под светящейся вывеской PRIDECAR DETAILING" fetchpriority="high"></div>
-      <figcaption class="cap"><b>BMW 5 серии, G30</b><span>Переодели в M-пакет</span></figcaption>
-    </figure>
-    <div class="cover-text">
-      <p class="lead">Мы красим, полируем, защищаем плёнкой и переодеваем машины в Бишкеке. Делаем так, чтобы на свою машину хотелось посмотреть ещё раз.</p>
+<section class="scene" id="nachalo">
+  <figure class="scene-pic"><img src="img/hero.webp" width="1170" height="1543" alt="Зелёный BMW Z4 стоит под светящейся вывеской PRIDECAR DETAILING в боксе студии" fetchpriority="high"></figure>
+  <div class="scene-dark" aria-hidden="true"></div>
+  <div class="scene-text">
+    <h1 class="sign-h"><span>Уйдёте</span> <span>с парковки</span> <span>и обернётесь</span></h1>
+    <div class="scene-ground">
+      <p class="scene-lead">Красим, полируем, защищаем плёнкой и переодеваем машины в Бишкеке. Так, чтобы на свою машину хотелось посмотреть ещё раз.</p>
       <div class="cta-row">
-        <a class="btn btn-gold" href="#raschet">Узнать цену</a>
-        <a class="btn btn-line js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Написать в WhatsApp</a>
+        <a class="btn btn-main js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Узнать цену</a>
+        <a class="btn btn-sub js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Написать в WhatsApp</a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec manifest" id="o-nas">
+<section class="manifest" id="o-nas">
   <div class="wrap manifest-grid">
-    <p class="d-m">PrideCar — от слова <i>«гордость»</i>. Её легко потерять: скол на капоте, паутинка от моек, чужой бампер на парковке. Мы возвращаем.</p>
-    <dl class="facts">
-      <div><dt>Работаем в Бишкеке</dt><dd>больше 5 лет</dd></div>
-      <div><dt>Подписчиков в Instagram</dt><dd>38,8 тыс.</dd></div>
-      <div><dt>Открыты</dt><dd>каждый день с 10:00 до 20:00</dd></div>
-      <div><dt>Бокс</dt><dd>Масалиева, 246а, <span class="nw">Арча-Бешик</span></dd></div>
-    </dl>
+    <figure class="manifest-pic"><img src="img/sign.webp" width="1200" height="1494" alt="Буквы вывески PRIDECAR DETAILING крупным планом: объёмные, со светом изнутри" loading="lazy" decoding="async"></figure>
+    <h2 class="manifest-h"><small>PrideCar — от слова</small> <b class="sign-xl">гордость</b></h2>
+    <div class="manifest-text">
+      <p class="manifest-body">Её легко потерять: скол на капоте, паутинка от моек, чужой бампер на парковке. Мы возвращаем.</p>
+      <ul class="facts-row">
+        <li><b>Больше 5 лет</b><span>красим и полируем в Бишкеке</span></li>
+        <li><b>Каждый день</b><span>с 10:00 до 20:00, без выходных</span></li>
+        <li><b>Масалиева, 246а</b><span>жилмассив Арча-Бешик</span></li>
+      </ul>
+    </div>
   </div>
 </section>
 
-<section class="sec stories" id="istorii">
+<section class="sec garage" id="mashiny">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="d-l">Три истории из бокса</h2>
-      <p class="lead">Покраска, защита и тюнинг на трёх машинах, которые к нам приехали.</p>
+    <div class="rail-head">
+      <div>
+        <h2 class="h-l">Машины из нашего бокса</h2>
+        <p class="lead">Листайте вбок. Все снимки наши, из студии.</p>
+      </div>
+      <div class="arrows" data-for="cars"><button type="button" data-dir="-1" aria-label="Назад: машины"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-dir="1" aria-label="Вперёд: машины"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button></div>
     </div>
-    <article class="story" id="s-pokraska">
-      <header class="story-head">
-        <p class="story-no"><b>01</b><span>Покраска и кузов</span></p>
-        <h3 class="d-l">Новая машина.<br>Ноль пробега.<br>И сразу ДТП</h3>
-      </header>
-      <figure class="story-pic">
+  </div>
+  <ul class="rail cars" id="cars" aria-label="Машины, которые побывали в боксе PrideCar">
+    <li><figure><div class="plate"><img src="img/g-redg.webp" width="900" height="1200" alt="Красный Mercedes-Benz G-класса под вывеской PRIDECAR DETAILING" loading="lazy" decoding="async"></div><figcaption><b>Mercedes-Benz G-класса</b></figcaption></figure></li>
+    <li><figure><div class="plate"><img src="img/g-lime.webp" width="900" height="1200" alt="Салатовый BMW пятой серии в боксе PrideCar, на стене роспись с логотипом студии" loading="lazy" decoding="async"></div><figcaption><b>BMW 5 серии, салатовый</b></figcaption></figure></li>
+    <li><figure><div class="plate"><img src="img/g-redsuv.webp" width="900" height="1200" alt="Красно-чёрный Range Rover с табличкой PRIDECAR вместо номера и красный G-класс под вывеской студии" loading="lazy" decoding="async"></div><figcaption><b>Range Rover</b></figcaption></figure></li>
+    <li><figure><div class="plate"><img src="img/g-g30.webp" width="900" height="1200" alt="Серый BMW пятой серии под вывеской PRIDECAR DETAILING" loading="lazy" decoding="async"></div><figcaption><b>BMW 5 серии, G30</b><span>Переодели в M-пакет</span></figcaption></figure></li>
+    <li><figure><div class="plate"><img src="img/g-g63.webp" width="900" height="1200" alt="Чёрный Mercedes-Benz G-класса под световым потолком бокса" loading="lazy" decoding="async"></div><figcaption><b>Mercedes-Benz G-класса</b></figcaption></figure></li>
+    <li><figure><div class="plate"><img src="img/g-gle.webp" width="900" height="1200" alt="Mercedes-Benz GLE в плёнке-хамелеоне" loading="lazy" decoding="async"></div><figcaption><b>Mercedes-Benz GLE</b><span>Плёнка-хамелеон на весь кузов</span></figcaption></figure></li>
+    <li><figure><div class="plate"><img src="img/g-bmw.webp" width="900" height="1200" alt="Синий BMW после тюнинга под вывеской PrideCar" loading="lazy" decoding="async"></div><figcaption><b>BMW</b><span>Обвес, покраска, оклейка в новый цвет</span></figcaption></figure></li>
+    <li><figure><div class="plate"><img src="img/g-palisade.webp" width="900" height="1200" alt="Чёрный Hyundai Palisade: в капоте отражается световой потолок бокса" loading="lazy" decoding="async"></div><figcaption><b>Hyundai Palisade</b></figcaption></figure></li>
+  </ul>
+</section>
+
+<section class="sec what" id="uslugi">
+  <div class="wrap">
+    <div class="what-head">
+      <h2 class="h-l">Что с машиной?</h2>
+      <div class="tabs" role="tablist" aria-label="Что случилось с машиной"><button type="button" role="tab" id="tab-pokraska" aria-controls="pan-pokraska" aria-selected="true">Помяли</button><button type="button" role="tab" id="tab-detailing" aria-controls="pan-detailing" aria-selected="false" tabindex="-1">Потускнела</button><button type="button" role="tab" id="tab-tuning" aria-controls="pan-tuning" aria-selected="false" tabindex="-1">Надоела</button></div>
+    </div>
+    <div class="pan" role="tabpanel" id="pan-pokraska" aria-labelledby="tab-pokraska" tabindex="0">
+      <figure class="pan-pic">
       <div class="ba plate" id="ba">
         <img class="ba-after" src="img/ba-after.webp" width="1200" height="1500" alt="Changan Q05 после ремонта в боксе PrideCar: кузов целый, машина как новая" loading="lazy" decoding="async">
         <img class="ba-before" src="img/ba-before.webp" width="1200" height="1500" alt="Тот же Changan Q05 после ДТП: смят капот, разбито лобовое стекло, сорван бампер" loading="lazy" decoding="async">
@@ -122,103 +140,93 @@
       </div>
       <figcaption class="cap"><b>Changan Q05, 2025 год</b><span>Слева до, справа после. Потяните линию</span></figcaption>
       </figure>
-      <div class="story-text">
+      <div class="pan-text">
+        <h3 class="h-m">Новая машина. Ноль пробега. И сразу ДТП</h3>
         <p>Changan привезли с разбитым передом: капот смят, лобовое в трещинах, бампера нет. Заменили переднюю часть и покрасили детали под толщиномер. В салоне поставили новые подушки безопасности и торпедо.</p>
-        <h4 class="label">Что сделали</h4>
-        <ul class="spec"><li>Передняя часть кузова: замена и подгонка</li><li>Покраска под толщиномер</li><li>Новые подушки безопасности и торпедо</li></ul>
-        <p class="links"><a class="lnk lnk-play js-vid" href="https://www.instagram.com/reel/Dg63g4UhGyq/" data-code="Dg63g4UhGyq" data-title="Changan Q05 после ДТП"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Смотреть ролик</a><a class="lnk" href="pokraska.html">Всё о покраске и кузове<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <ul class="spec"><li>Кузовной ремонт после ДТП</li><li>Покраска в цвет</li><li>Вмятины без покраски</li></ul>
+        <div class="pan-act">
+          <a class="btn btn-gold js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Кузовной ремонт и покраска">Узнать цену ремонта</a>
+          <p class="links"><a class="lnk lnk-play js-vid" href="https://www.instagram.com/reel/Dg63g4UhGyq/" data-code="Dg63g4UhGyq" data-title="Changan Q05 после ДТП"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Смотреть ролик</a><a class="lnk" href="pokraska.html">Всё о покраске и кузове<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </div>
-    </article>
-    <article class="story" id="s-detailing">
-      <header class="story-head">
-        <p class="story-no"><b>02</b><span>Детейлинг и защита</span></p>
-        <h3 class="d-l">Мы царапали плёнку щёткой. Нарочно</h3>
-      </header>
-      <figure class="story-pic">
-      <div class="plate"><img src="img/p-film.webp" width="1200" height="1500" alt="С чёрного кузова снимают поцарапанную бронеплёнку" loading="lazy" decoding="async"></div>
-      <figcaption class="cap"><b>Бронеплёнка на чёрном кузове</b><span>Кадр из ролика PrideCar</span></figcaption>
+    </div>
+    <div class="pan" role="tabpanel" id="pan-detailing" aria-labelledby="tab-detailing" tabindex="0">
+      <figure class="pan-pic">
+      <div class="plate"><img src="img/t-light.webp" width="1200" height="1500" alt="Белый Porsche Panamera в боксе: на крыле отражается вывеска PRIDECAR DETAILING" loading="lazy" decoding="async"></div>
+      <figcaption class="cap"><b>Porsche Panamera</b><span>В боксе PrideCar</span></figcaption>
       </figure>
-      <div class="story-text">
-        <p>Бронеплёнку клеят, чтобы сколы и царапины доставались ей, а не лаку. Мы проверили это грубо: прошлись по плёнке щёткой, а потом сняли её с кузова. Всё, что оставила щётка, ушло вместе с плёнкой.</p>
-        <h4 class="label">Что входит в детейлинг</h4>
-        <ul class="spec"><li>Полировка: убираем паутинку и матовость</li><li>Бронеплёнка: весь кузов или зоны риска</li><li>Тонировка и шумоизоляция</li></ul>
-        <p class="links"><a class="lnk lnk-play js-vid" href="https://www.instagram.com/reel/DPomlxVCEeG/" data-code="DPomlxVCEeG" data-title="Плёнка против щётки"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Смотреть ролик</a><a class="lnk" href="detailing.html">Всё о детейлинге<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+      <div class="pan-text">
+        <h3 class="h-m">Вернём блеск. И спрячем его под плёнку</h3>
+        <p>Полировка снимает паутинку от моек и матовость: цвет снова глубокий. Чтобы он таким и остался, кузов закрывают бронеплёнкой. Мы проверили её грубо: прошлись по плёнке щёткой, а потом сняли. Всё, что оставила щётка, ушло вместе с плёнкой.</p>
+        <ul class="spec"><li>Полировка кузова</li><li>Бронеплёнка: весь кузов или зоны риска</li><li>Тонировка и шумоизоляция</li></ul>
+        <div class="pan-act">
+          <a class="btn btn-gold js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Полировка">Узнать цену детейлинга</a>
+          <p class="links"><a class="lnk lnk-play js-vid" href="https://www.instagram.com/reel/DPomlxVCEeG/" data-code="DPomlxVCEeG" data-title="Плёнка против щётки"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Смотреть ролик</a><a class="lnk" href="detailing.html">Всё о детейлинге<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </div>
-    </article>
-    <article class="story" id="s-tuning">
-      <header class="story-head">
-        <p class="story-no"><b>03</b><span>Тюнинг и новый цвет</span></p>
-        <h3 class="d-l">Спереди зелёный,<br>сбоку фиолетовый.<br>Это один Mercedes</h3>
-      </header>
-      <figure class="story-pic">
+    </div>
+    <div class="pan" role="tabpanel" id="pan-tuning" aria-labelledby="tab-tuning" tabindex="0">
+      <figure class="pan-pic">
       <div class="plate"><img src="img/p-gle.webp" width="1200" height="1500" alt="Mercedes-Benz GLE в плёнке-хамелеоне в боксе PrideCar" loading="lazy" decoding="async"></div>
       <figcaption class="cap"><b>Mercedes-Benz GLE</b><span>Плёнка-хамелеон на весь кузов</span></figcaption>
       </figure>
-      <div class="story-text">
+      <div class="pan-text">
+        <h3 class="h-m">Спереди зелёный, сбоку фиолетовый. Это один Mercedes</h3>
         <p>GLE оклеили плёнкой-хамелеоном: цвет зависит от того, откуда на него смотреть. Заводская краска цела и ждёт под плёнкой. BMW пятой серии мы переодели в M-пакет, а ещё одному BMW собрали обвес, покрасили его и оклеили в новый цвет.</p>
-        <h4 class="label">Что делаем</h4>
-        <ul class="spec"><li>Обвесы и рестайлинг</li><li>Смена цвета плёнкой: мат, глянец, хамелеон</li><li>Перетяжка салона</li></ul>
-        <p class="links"><a class="lnk lnk-play js-vid" href="https://www.instagram.com/reel/DgIR-afhKi2/" data-code="DgIR-afhKi2" data-title="Mercedes-Benz GLE"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Смотреть ролик</a><a class="lnk" href="tuning.html">Всё о тюнинге<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        <ul class="spec"><li>Смена цвета плёнкой: мат, глянец, хамелеон</li><li>Обвесы и рестайлинг</li><li>Перетяжка салона</li></ul>
+        <div class="pan-act">
+          <a class="btn btn-gold js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Тюнинг или перетяжка салона">Обсудить проект</a>
+          <p class="links"><a class="lnk lnk-play js-vid" href="https://www.instagram.com/reel/DgIR-afhKi2/" data-code="DgIR-afhKi2" data-title="Mercedes-Benz GLE"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg>Смотреть ролик</a><a class="lnk" href="tuning.html">Всё о тюнинге<svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></p>
+        </div>
       </div>
-    </article>
+    </div>
+    <div class="all">
+      <h3>Все услуги</h3>
+      <p>Нажмите на услугу: она сама отметится в заявке.</p>
+      <ul class="chips"><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Кузовной ремонт и покраска">Покраска, кузовной ремонт</a></li><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Удаление вмятин без покраски">Вмятины без покраски</a></li><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Полировка">Полировка</a></li><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Бронеплёнка">Бронеплёнка</a></li><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Тюнинг или перетяжка салона">Тюнинг, салон</a></li><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Смена цвета плёнкой">Смена цвета</a></li><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Тонировка">Тонировка</a></li><li><a class="chip js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B." data-svc="Шумоизоляция">Шумоизоляция</a></li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="hands" id="mastera">
+  <figure class="hands-pic"><img src="img/master.webp" width="1200" height="1500" alt="Мастер в футболке PrideCar полирует крыло чёрного автомобиля" loading="lazy" decoding="async"></figure>
+  <div class="wrap hands-text">
+    <h2 class="sign-l"><span>Машину</span> <span>делают руки</span></h2>
+    <p class="lead">Полируют, красят и клеят плёнку у нас люди, а не конвейер. Приезжайте в бокс: мастер осмотрит машину при вас и скажет, что с ней делать.</p>
   </div>
 </section>
 
 <section class="sec works" id="raboty">
   <div class="wrap">
-    <div class="works-head">
-      <div class="sec-head">
-        <h2 class="d-l">Смотрите, как это делается</h2>
+    <div class="rail-head">
+      <div>
+        <h2 class="h-l">Смотрите, как это делается</h2>
         <p class="lead">Мы снимаем машины от приёмки до выдачи. Вот шесть роликов из бокса.</p>
       </div>
-      <div class="arrows">
-        <button type="button" id="w-prev" aria-label="Предыдущее видео"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button>
-        <button type="button" id="w-next" aria-label="Следующее видео"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button>
-      </div>
+      <div class="arrows" data-for="reel"><button type="button" data-dir="-1" aria-label="Назад: видео"><svg class="ico" aria-hidden="true"><use href="#i-left"/></svg></button><button type="button" data-dir="1" aria-label="Вперёд: видео"><svg class="ico" aria-hidden="true"><use href="#i-right"/></svg></button></div>
     </div>
-    <ul class="reel" id="reel" aria-label="Видео работ PrideCar">
-      <li><a class="vid js-vid" href="https://www.instagram.com/reel/Dg63g4UhGyq/" data-code="Dg63g4UhGyq" data-title="Changan Q05 после ДТП"><img src="img/v-changan.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Белый Changan Q05 в боксе PrideCar после ремонта"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Changan Q05 после ДТП</strong><span>Новая передняя часть, покраска, салон.</span></span></a></li>
-      <li><a class="vid js-vid" href="https://www.instagram.com/reel/DX-JKV0tUGN/" data-code="DX-JKV0tUGN" data-title="BMW в новом цвете"><img src="img/v-bmw.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Синий BMW после тюнинга в боксе PrideCar"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>BMW в новом цвете</strong><span>Обвес, кузовные и малярные работы, оклейка.</span></span></a></li>
-      <li><a class="vid js-vid" href="https://www.instagram.com/reel/DfhmrgNBKQM/" data-code="DfhmrgNBKQM" data-title="BMW G30 в M-пакете"><img src="img/v-g30.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Серый BMW пятой серии в M-пакете в боксе PrideCar"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>BMW G30 в M-пакете</strong><span>«Пятёрку» переодели в M.</span></span></a></li>
-      <li><a class="vid js-vid" href="https://www.instagram.com/reel/DfAISE_ha-u/" data-code="DfAISE_ha-u" data-title="Range Rover"><img src="img/v-rr.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Серебристый Range Rover после восстановления кузова: крыло, дверь и зеркало крупным планом"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Range Rover</strong><span>Восстановили кузов и оклеили цветной плёнкой.</span></span></a></li>
-      <li><a class="vid js-vid" href="https://www.instagram.com/reel/DgIR-afhKi2/" data-code="DgIR-afhKi2" data-title="Mercedes-Benz GLE"><img src="img/v-gle.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Mercedes-Benz GLE в плёнке-хамелеоне в боксе PrideCar"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Mercedes-Benz GLE</strong><span>Плёнка-хамелеон на весь кузов.</span></span></a></li>
-      <li><a class="vid js-vid" href="https://www.instagram.com/reel/DPomlxVCEeG/" data-code="DPomlxVCEeG" data-title="Плёнка против щётки"><img src="img/v-film.webp" width="720" height="1280" loading="lazy" decoding="async" alt="С чёрного кузова снимают поцарапанную защитную плёнку"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Плёнка против щётки</strong><span>Царапали нарочно. Плёнка выдержала.</span></span></a></li>
-    </ul>
   </div>
+  <ul class="rail reel" id="reel" aria-label="Видео работ PrideCar">
+    <li><a class="vid js-vid" href="https://www.instagram.com/reel/Dg63g4UhGyq/" data-code="Dg63g4UhGyq" data-title="Changan Q05 после ДТП"><img src="img/v-changan.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Белый Changan Q05 в боксе PrideCar после ремонта"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Changan Q05 после ДТП</strong><span>Новая передняя часть, покраска, салон.</span></span></a></li>
+    <li><a class="vid js-vid" href="https://www.instagram.com/reel/DX-JKV0tUGN/" data-code="DX-JKV0tUGN" data-title="BMW в новом цвете"><img src="img/v-bmw.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Синий BMW после тюнинга в боксе PrideCar"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>BMW в новом цвете</strong><span>Обвес, кузовные и малярные работы, оклейка.</span></span></a></li>
+    <li><a class="vid js-vid" href="https://www.instagram.com/reel/DfhmrgNBKQM/" data-code="DfhmrgNBKQM" data-title="BMW G30 в M-пакете"><img src="img/v-g30.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Серый BMW пятой серии в M-пакете в боксе PrideCar"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>BMW G30 в M-пакете</strong><span>«Пятёрку» переодели в M.</span></span></a></li>
+    <li><a class="vid js-vid" href="https://www.instagram.com/reel/DfAISE_ha-u/" data-code="DfAISE_ha-u" data-title="Range Rover"><img src="img/v-rr.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Серебристый Range Rover после восстановления кузова: крыло, дверь и зеркало крупным планом"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Range Rover</strong><span>Восстановили кузов и оклеили цветной плёнкой.</span></span></a></li>
+    <li><a class="vid js-vid" href="https://www.instagram.com/reel/DgIR-afhKi2/" data-code="DgIR-afhKi2" data-title="Mercedes-Benz GLE"><img src="img/v-gle.webp" width="720" height="1280" loading="lazy" decoding="async" alt="Mercedes-Benz GLE в плёнке-хамелеоне в боксе PrideCar"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Mercedes-Benz GLE</strong><span>Плёнка-хамелеон на весь кузов.</span></span></a></li>
+    <li><a class="vid js-vid" href="https://www.instagram.com/reel/DPomlxVCEeG/" data-code="DPomlxVCEeG" data-title="Плёнка против щётки"><img src="img/v-film.webp" width="720" height="1280" loading="lazy" decoding="async" alt="С чёрного кузова снимают поцарапанную защитную плёнку"><span class="vid-play" aria-hidden="true"><svg class="ico" aria-hidden="true"><use href="#i-play"/></svg></span><span class="vid-text"><strong>Плёнка против щётки</strong><span>Царапали нарочно. Плёнка выдержала.</span></span></a></li>
+  </ul>
   <dialog class="player" id="player" aria-labelledby="player-title">
     <div class="player-head">
       <strong id="player-title">Видео</strong>
-      <button type="button" class="player-x" id="player-x" aria-label="Закрыть видео"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+      <button type="button" class="x-btn" id="player-x" aria-label="Закрыть видео"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
     </div>
     <div class="player-box" id="player-box"></div>
     <p class="player-foot">Не запускается? <a id="player-link" href="https://www.instagram.com/pridecar_detailing/">Откройте ролик в Instagram</a></p>
   </dialog>
 </section>
 
-<section class="sec" id="uslugi">
-  <div class="wrap">
-    <div class="sec-head">
-      <h2 class="d-l">Всё, что мы делаем</h2>
-      <p class="lead">Нажмите на строку, и услуга сама отметится в заявке.</p>
-    </div>
-    <ol class="index">
-      <li><a href="#raschet" data-svc="Кузовной ремонт и покраска"><b>Кузовной ремонт и покраска</b><span>После ДТП, вмятин и царапин. Красим в цвет.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="#raschet" data-svc="Удаление вмятин без покраски"><b>Вмятины без покраски</b><span>Выправляем металл, заводская краска остаётся.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="#raschet" data-svc="Полировка"><b>Полировка</b><span>Убираем паутинку от моек, возвращаем цвету глубину.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="#raschet" data-svc="Бронеплёнка"><b>Бронеплёнка</b><span>Сколы и царапины достаются плёнке, а не лаку.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="#raschet" data-svc="Смена цвета плёнкой"><b>Смена цвета плёнкой</b><span>Мат, глянец, хамелеон. Без перекраски.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="#raschet" data-svc="Тюнинг или перетяжка салона"><b>Тюнинг и салон</b><span>Обвесы, рестайлинг, перетяжка салона.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="#raschet" data-svc="Тонировка"><b>Тонировка</b><span>Меньше солнца и чужих взглядов.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-      <li><a href="#raschet" data-svc="Шумоизоляция"><b>Шумоизоляция</b><span>Меньше гула от дороги и колёс.</span><svg class="ico" aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-    </ol>
-  </div>
-</section>
-
 <section class="sec" id="kak">
   <div class="wrap">
-    <div class="sec-head">
-      <h2 class="d-l">Как всё происходит</h2>
-    </div>
+    <h2 class="h-l">Как всё происходит</h2>
     <ol class="steps">
       <li><h3>Вы пишете или приезжаете</h3><p>Марка, год и что случилось. По фото в WhatsApp назовём порядок цены.</p></li>
       <li><h3>Мы называем цену и срок</h3><p>До начала работ. Сумму и дату выдачи записываем в заказ-наряд.</p></li>
@@ -228,50 +236,13 @@
   </div>
 </section>
 
-<section class="sec sec-panel" id="raschet">
-  <div class="wrap calc-grid">
-    <div class="calc-intro">
-      <h2 class="d-l">Узнать цену</h2>
-      <p class="lead">Отметьте, что нужно сделать, и напишите машину. Сообщение откроется в WhatsApp уже готовым: останется нажать «Отправить».</p>
-      <p class="hint">Приложите в чате три-четыре фото машины. Так цена будет точнее.</p>
-    </div>
-    <form class="sheet" id="sheet" novalidate>
-      <fieldset>
-        <legend>Что нужно сделать</legend>
-        <div class="pick">
-          <label><input type="checkbox" id="svc-1" name="svc" value="Кузовной ремонт и покраска"><span>Покраска, кузовной ремонт</span></label>
-          <label><input type="checkbox" id="svc-2" name="svc" value="Удаление вмятин без покраски"><span>Вмятины без покраски</span></label>
-          <label><input type="checkbox" id="svc-3" name="svc" value="Полировка"><span>Полировка</span></label>
-          <label><input type="checkbox" id="svc-4" name="svc" value="Бронеплёнка"><span>Бронеплёнка</span></label>
-          <label><input type="checkbox" id="svc-5" name="svc" value="Тюнинг или перетяжка салона"><span>Тюнинг, салон</span></label>
-          <label><input type="checkbox" id="svc-6" name="svc" value="Смена цвета плёнкой"><span>Смена цвета</span></label>
-          <label><input type="checkbox" id="svc-7" name="svc" value="Тонировка"><span>Тонировка</span></label>
-          <label><input type="checkbox" id="svc-8" name="svc" value="Шумоизоляция"><span>Шумоизоляция</span></label>
-        </div>
-      </fieldset>
-      <div class="field">
-        <label for="car">Марка, модель и год</label>
-        <input type="text" id="car" name="car" autocomplete="off" placeholder="Например, Toyota Camry 2021">
-      </div>
-      <fieldset>
-        <legend>Когда планируете</legend>
-        <div class="pick">
-          <label><input type="radio" id="when-1" name="when" value="как можно скорее"><span>Как можно скорее</span></label>
-          <label><input type="radio" id="when-2" name="when" value="в течение месяца"><span>В течение месяца</span></label>
-          <label><input type="radio" id="when-3" name="when" value="пока узнаю цену"><span>Пока узнаю цену</span></label>
-        </div>
-      </fieldset>
-      <output class="sum" id="sum" for="car">Пока ничего не отмечено. Можно отправить и так: остальное уточним в чате.</output>
-      <a class="btn btn-gold sheet-send" id="send" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Отправить в WhatsApp</a>
-      <p class="or">Или позвоните: <a href="tel:+996501991100">+996 501 991 100</a></p>
-    </form>
-  </div>
-</section>
-
-<section class="sec info" id="kontakty">
-  <div class="wrap info-grid">
-    <div class="where">
-      <h2 class="d-l">Где нас найти</h2>
+<section class="sec where" id="kontakty">
+  <div class="wrap where-grid">
+    <figure class="where-pic">
+      <div class="plate"><img src="img/box.webp" width="1200" height="800" alt="Бокс PrideCar изнутри: световой потолок, роспись с логотипом на стене, салатовый BMW" loading="lazy" decoding="async"></div>
+    </figure>
+    <div class="where-text">
+      <h2 class="h-l">Где нас найти</h2>
       <dl class="facts">
         <div><dt>Адрес</dt><dd>Бишкек, ул. Абсамата Масалиева, 246а. Жилмассив Арча-Бешик, первый этаж</dd></div>
         <div><dt>Открыты</dt><dd>Каждый день с 10:00 до 20:00</dd></div>
@@ -283,31 +254,32 @@
         <a class="btn btn-line" href="https://www.instagram.com/pridecar_detailing/">Instagram</a>
       </div>
     </div>
-    <div>
-      <h2 class="d-l">Спрашивают чаще всего</h2>
-      <div class="faq">
+  </div>
+</section>
+
+<section class="sec faq-sec" id="voprosy">
+  <div class="wrap faq-grid">
+    <h2 class="h-l">Спрашивают чаще всего</h2>
+    <div class="faq">
         <details><summary>Сколько это стоит?</summary><p>Зависит от машины и объёма работ. Напишите марку и что нужно сделать: назовём стоимость в WhatsApp. Окончательную сумму подтверждаем после осмотра, до начала работ.</p></details>
         <details><summary>Сколько времени займёт?</summary><p>Срок называем до начала работ и записываем в заказ-наряд.</p></details>
         <details><summary>Бывают ли задержки по срокам?</summary><p>Бывают: при разборе может найтись скрытое повреждение или задерживается запчасть. Мы делаем всё, чтобы этого не случилось. Если срок сдвигается, сразу предупреждаем и называем новую дату.</p></details>
         <details><summary>Можно сначала приехать и показать машину?</summary><p>Да. Мы открыты каждый день с 10:00 до 20:00, мастер осмотрит машину на месте.</p></details>
         <details><summary>Сколько служит бронеплёнка?</summary><p>От 5 до 10 лет: зависит от плёнки и ухода за машиной.</p></details>
         <details><summary>Как можно оплатить?</summary><p>Наличными, картой, переводом или по QR-коду. Есть рассрочка без процентов, условия уточняйте у менеджера.</p></details>
-      </div>
     </div>
   </div>
 </section>
 
 <section class="last" id="final">
-  <div class="wrap last-grid">
-    <div class="last-pic plate"><img src="img/last.webp" width="1200" height="1200" loading="lazy" decoding="async" alt="Синий BMW в боксе PrideCar под светящейся вывеской"></div>
-    <div class="last-text">
-      <h2 class="d-xl"><span>Приезжайте.</span> <span>Посмотрим машину</span> <span>и назовём цену</span></h2>
-      <p class="lead">Бокс на Масалиева, 246а открыт каждый день с 10:00 до 20:00. Машину можно просто привезти и показать.</p>
-      <div class="cta-row">
-        <a class="btn btn-gold" href="#raschet">Узнать цену</a>
+  <figure class="last-pic"><img src="img/side.webp" width="1200" height="1500" alt="Борт автомобиля и стена бокса со светящимся логотипом PRIDECAR DETAILING" loading="lazy" decoding="async"></figure>
+  <div class="wrap last-text">
+    <h2 class="sign-l"><span>Приезжайте.</span> <span>Посмотрим машину</span> <span>и назовём цену</span></h2>
+    <p class="lead">Бокс на Масалиева, 246а открыт каждый день с 10:00 до 20:00. Машину можно просто привезти и показать.</p>
+    <div class="cta-row">
+        <a class="btn btn-gold js-price" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Узнать цену</a>
         <a class="btn btn-line js-wa" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Написать в WhatsApp</a>
       </div>
-    </div>
   </div>
 </section>
 
@@ -348,8 +320,50 @@
     </div>
     <p class="foot-end">© 2026 PrideCar</p>
   </div>
-  <p class="foot-sign" aria-hidden="true">PRIDECAR</p>
+  <p class="foot-sign" aria-hidden="true"><span>PRIDECAR</span><i class="stripes"></i></p>
 </footer>
+
+<dialog class="price" id="price" aria-labelledby="price-title">
+  <form class="sheet" id="sheet" novalidate>
+    <div class="price-top">
+      <h2 id="price-title">Узнать цену</h2>
+      <button type="button" class="x-btn" id="price-x" aria-label="Закрыть окно"><svg class="ico" aria-hidden="true"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="price-body">
+      <p class="price-lead">Отметьте, что нужно сделать, и напишите машину. Сообщение откроется в WhatsApp уже готовым: останется нажать «Отправить» и приложить три-четыре фото.</p>
+      <fieldset>
+        <legend>Что нужно сделать</legend>
+        <div class="pick">
+          <label><input type="checkbox" id="svc-1" name="svc" value="Кузовной ремонт и покраска"><span>Покраска, кузовной ремонт</span></label>
+          <label><input type="checkbox" id="svc-2" name="svc" value="Удаление вмятин без покраски"><span>Вмятины без покраски</span></label>
+          <label><input type="checkbox" id="svc-3" name="svc" value="Полировка"><span>Полировка</span></label>
+          <label><input type="checkbox" id="svc-4" name="svc" value="Бронеплёнка"><span>Бронеплёнка</span></label>
+          <label><input type="checkbox" id="svc-5" name="svc" value="Тюнинг или перетяжка салона"><span>Тюнинг, салон</span></label>
+          <label><input type="checkbox" id="svc-6" name="svc" value="Смена цвета плёнкой"><span>Смена цвета</span></label>
+          <label><input type="checkbox" id="svc-7" name="svc" value="Тонировка"><span>Тонировка</span></label>
+          <label><input type="checkbox" id="svc-8" name="svc" value="Шумоизоляция"><span>Шумоизоляция</span></label>
+        </div>
+      </fieldset>
+      <div class="field">
+        <label for="car">Марка, модель и год</label>
+        <input type="text" id="car" name="car" autocomplete="off" enterkeyhint="done" placeholder="Например, Toyota Camry 2021">
+      </div>
+      <fieldset>
+        <legend>Когда планируете</legend>
+        <div class="pick">
+          <label><input type="radio" id="when-1" name="when" value="как можно скорее"><span>Как можно скорее</span></label>
+          <label><input type="radio" id="when-2" name="when" value="в течение месяца"><span>В течение месяца</span></label>
+          <label><input type="radio" id="when-3" name="when" value="пока узнаю цену"><span>Пока узнаю цену</span></label>
+        </div>
+      </fieldset>
+      <output class="sum" id="sum" for="car">Пока ничего не отмечено. Можно отправить и так: остальное уточним в чате.</output>
+    </div>
+    <div class="price-foot">
+      <a class="btn btn-gold sheet-send" id="send" href="https://wa.me/996501991100?text=%D0%97%D0%B4%D1%80%D0%B0%D0%B2%D1%81%D1%82%D0%B2%D1%83%D0%B9%D1%82%D0%B5!%20%D0%A5%D0%BE%D1%87%D1%83%20%D1%83%D0%B7%D0%BD%D0%B0%D1%82%D1%8C%20%D1%81%D1%82%D0%BE%D0%B8%D0%BC%D0%BE%D1%81%D1%82%D1%8C%20%D1%80%D0%B0%D0%B1%D0%BE%D1%82%20%D0%B4%D0%BB%D1%8F%20%D1%81%D0%B2%D0%BE%D0%B5%D0%B9%20%D0%BC%D0%B0%D1%88%D0%B8%D0%BD%D1%8B.">Отправить в WhatsApp</a>
+      <p class="or">Или позвоните: <a href="tel:+996501991100">+996 501 991 100</a></p>
+    </div>
+  </form>
+</dialog>
 
 <script src="site.js"></script>
 </body>
