@@ -523,6 +523,22 @@ button{font:inherit;color:inherit}
 .sheet-send{width:100%}
 .or{text-align:center;color:var(--ash);font-size:.9375rem}
 .or a{display:inline-block;padding:8px 0;color:var(--chalk);font-weight:600;white-space:nowrap;text-underline-offset:4px}
+/* обратный звонок: третья дорога после WhatsApp и звонка. На телефоне блок стоит под кнопкой WhatsApp, на широком экране
+   скрипт переносит его в конец прокручиваемой части окна (кнопка WhatsApp там закреплена и остаётся на виду) */
+.cb{position:relative;display:grid;gap:22px;margin-top:14px;padding-top:24px;border-top:1px solid var(--line)}
+.cb-title{max-width:26em;color:var(--chalk);font-weight:600;line-height:1.45}
+.cb .field label{margin-bottom:10px}
+.cb-hp{position:absolute;left:0;bottom:0;width:1px;height:1px;margin:0;padding:0;border:0;opacity:0;pointer-events:none;clip-path:inset(50%)}
+.cb-send{width:100%;background:none;color:var(--chalk)}
+.cb-send:disabled{opacity:.55;cursor:default}
+.cb-msg{color:var(--ash);font-size:.9375rem;line-height:1.5}
+.cb-msg:empty{display:none}
+.cb-msg.is-ok{color:var(--chalk)}
+.cb-msg.is-bad{color:#f29a92}
+.cb-msg .cb-wa{display:flex;width:100%;margin:14px 0 8px;color:var(--chalk)}
+.cb-or{display:block;text-align:center;color:var(--ash)}
+.cb-or a{display:inline-block;padding:6px 0;color:var(--chalk);font-weight:600;text-underline-offset:4px}
+.field input.is-bad{border-color:var(--red)}
 /* на телефоне кнопка отправки листается вместе с формой: закреплённую снизу закрыла бы панель Telegram */
 @media (max-width:699px){.sheet{overflow-y:auto;overscroll-behavior:contain}.price-body{flex:none;overflow:visible}.price-top{position:sticky;top:0;z-index:1;background:var(--ink)}}
 @media (min-width:700px){
@@ -530,6 +546,8 @@ button{font:inherit;color:inherit}
   .price-top{padding-left:30px}
   .price-body{padding:26px 30px 10px}
   .price-foot{padding:18px 30px 22px;border-top:1px solid var(--line)}
+  .price-body .cb{margin-top:0;padding:26px 0 20px}
+  .price-body .cb-or{display:none}   /* телефон и так стоит под закреплённой кнопкой WhatsApp */
 }
 @media (hover:hover){.pick label:hover>span{border-color:var(--chalk)}}
 

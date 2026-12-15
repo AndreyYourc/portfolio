@@ -1,13 +1,18 @@
 (() => {
   /* ===== Настройки. Номер WhatsApp меняется здесь и подставляется во все кнопки ===== */
-  const WHATSAPP = '996501991100';
+  const WHATSAPP = '996508991000';
   const LIVE = 'https://pridecar.kg/';
   /* Строки, которые подставляет скрипт, приходят со страницы на её языке (window.PCT); ниже — русские на случай, если их нет */
   const T = Object.assign({
     hello: 'Здравствуйте! Хочу узнать стоимость работ для своей машины.', ask: 'Здравствуйте! Прошу рассчитать стоимость.',
     svc: 'Услуги: ', car: 'Автомобиль: ', when: 'Когда: ', src: 'Источник: ',
     empty: 'Пока ничего не отмечено. Можно отправить и так: остальное уточним в чате.',
-    mapHint: 'Нажмите, чтобы двигать карту', mapTitle: 'Карта 2ГИС: PrideCar, улица Абсамата Масалиева, 246а'
+    mapHint: 'Нажмите, чтобы двигать карту', mapTitle: 'Карта 2ГИС: PrideCar, улица Абсамата Масалиева, 246а',
+    cbPhone: 'Напишите номер телефона: по нему перезвоним.', cbSending: 'Отправляем…',
+    cbOk: 'Заявка принята. Перезвоним в рабочее время: каждый день с 10:00 до 20:00.',
+    cbFail: 'С сайта заявка не ушла. Отправьте номер в WhatsApp: сообщение уже набрано.', cbWa: 'Отправить номер в WhatsApp', cbCall: 'или позвоните:',
+    cbAsk: 'Здравствуйте! Перезвоните мне, пожалуйста.', cbName: 'Имя: ', cbTel: 'Телефон: ',
+    cbPreview: 'В предпросмотре заявка не отправляется: это работает только на сайте.'
   }, window.PCT || {});
   const HELLO = document.body.dataset.hello || T.hello;
 
@@ -55,6 +60,45 @@
   } catch (e) {}
   document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(HELLO + tail); });
 
+  /* ===== Метки рекламы и заявки =====
+     Метки из адреса (utm_source, gclid и другие) запоминаются в браузере на 30 дней и уходят вместе с заявкой: так видно,
+     какая реклама её привела. Заявки принимает адрес /api/lead на самом сайте (серверная часть лежит в Cloudflare,
+     ключ от CRM хранится там же, в страницах его нет). В предпросмотре внутри Claude ничего не отправляется. */
+  const LEAD_URL = '/api/lead';
+  const MARKS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'fbclid', 'yclid'];
+  const marks = (() => {
+    let saved = {};
+    try { saved = JSON.parse(localStorage.getItem('pc_marks') || '{}') || {}; } catch (e) { saved = {}; }
+    if (!saved.t || Date.now() - saved.t > 30 * 864e5) saved = {};
+    try {
+      const q = new URLSearchParams(location.search), fresh = {};
+      MARKS.forEach(k => { const v = (q.get(k) || '').slice(0, 200); if (v) fresh[k] = v; });
+      if (Object.keys(fresh).length) {
+        saved = Object.assign(fresh, { t: Date.now(), landing: location.href.slice(0, 500), ref: document.referrer.slice(0, 300) });
+        try { localStorage.setItem('pc_marks', JSON.stringify(saved)); } catch (e) {}
+      } else if (!saved.ref && document.referrer && document.referrer.indexOf(location.origin) !== 0) saved.ref = document.referrer.slice(0, 300);
+    } catch (e) {}
+    return saved;
+  })();
+  /* Отправка на сайт. beacon — для нажатий по ссылкам: запрос уходит, даже если страница тут же сменится на WhatsApp.
+     Возвращает обещание с true, если сайт ответил, что принял заявку. */
+  const sendLead = (data, beacon) => {
+    if (framed) return Promise.resolve(false);
+    let body;
+    try { body = JSON.stringify(Object.assign({ marks, page: location.href.slice(0, 500), lang: root.lang || 'ru' }, data)); } catch (e) { return Promise.resolve(false); }
+    if (beacon) { try { if (navigator.sendBeacon && navigator.sendBeacon(LEAD_URL, new Blob([body], { type: 'text/plain' }))) return Promise.resolve(true); } catch (e) {} }
+    if (!window.fetch) return Promise.resolve(false);
+    return fetch(LEAD_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain' }, body, keepalive: true })
+      .then(r => (r.ok ? r.json() : null)).then(j => !!(j && j.ok === true), () => false);
+  };
+  /* Переход в WhatsApp отмечаем один раз за визит для каждого набора «откуда нажали, что отметили» */
+  const waSeen = data => {
+    const key = 'pc_wa_' + [data.where, (data.services || []).join(','), data.car || '', data.when || ''].join('|');
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, '1'); } catch (e) {}
+    sendLead(Object.assign({ type: 'whatsapp' }, data), true);
+  };
+  document.querySelectorAll('.js-wa').forEach(a => a.addEventListener('click', () => waSeen({ where: 'кнопка на странице' })));
+
   /* Картинки ниже первого экрана догружаем сразу после загрузки страницы, чтобы при прокрутке не было пустых рамок */
   const warm = () => document.querySelectorAll('img[loading="lazy"]').forEach(i => { i.loading = 'eager'; });
   if (document.readyState === 'complete') setTimeout(warm, 400); else window.addEventListener('load', () => setTimeout(warm, 400));
@@ -84,22 +128,74 @@
   const lock = on => { document.documentElement.style.overflow = on ? 'hidden' : ''; };
   if (form) {
     const send = $('send'), sum = $('sum'), car = $('car');
-    const update = () => {
-      const svc = [...form.querySelectorAll('input[name="svc"]:checked')].map(i => i.value);
-      const model = car.value.trim().slice(0, 80);
+    /* что отмечено в окне: услуги, машина, срок */
+    const picked = () => {
       const whenEl = form.querySelector('input[name="when"]:checked');
-      const shown = [];
-      if (svc.length) shown.push(T.svc + svc.join(', '));
-      if (model) shown.push(T.car + model);
-      if (whenEl) shown.push(T.when + whenEl.value);
+      return { services: [...form.querySelectorAll('input[name="svc"]:checked')].map(i => i.value), car: car.value.trim().slice(0, 80), when: whenEl ? whenEl.value : '' };
+    };
+    const lines = p => {
+      const a = [];
+      if (p.services.length) a.push(T.svc + p.services.join(', '));
+      if (p.car) a.push(T.car + p.car);
+      if (p.when) a.push(T.when + p.when);
+      return a;
+    };
+    const update = () => {
+      const shown = lines(picked());
       send.href = wa((shown.length ? T.ask + '\n' + shown.join('\n') : HELLO) + tail);
       sum.textContent = shown.length ? shown.join('\n') : T.empty;
     };
+    send.addEventListener('click', () => waSeen(Object.assign({ where: 'окно «Узнать цену»' }, picked())));
     form.addEventListener('input', update);
     form.addEventListener('change', update);
     form.addEventListener('submit', e => { e.preventDefault(); send.focus(); });
     car.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); car.blur(); } });
     update();
+
+    /* ===== «Перезвоните мне» =====
+       Номер и всё, что отмечено в окне, уходят на сайт, оттуда менеджерам. Если сайт заявку не принял, человек не остаётся
+       ни с чем: под кнопкой появляется готовое сообщение в WhatsApp с его номером и телефон студии.
+       На телефоне блок стоит под кнопкой WhatsApp; на широком экране переезжает в конец прокручиваемой части окна,
+       чтобы закреплённая кнопка WhatsApp не уезжала. */
+    const cb = $('cb'), cbBtn = $('cb-send');
+    if (cb && cbBtn) {
+      const cbName = $('cb-name'), cbPhone = $('cb-phone'), cbMsg = $('cb-msg'), cbHp = $('cb-hp');
+      const bodyBox = form.querySelector('.price-body'), footBox = form.querySelector('.price-foot');
+      const wideCb = window.matchMedia ? window.matchMedia('(min-width:700px)') : null;
+      const place = () => { const to = wideCb && wideCb.matches ? bodyBox : footBox; if (to && cb.parentNode !== to) to.appendChild(cb); };
+      place();
+      if (wideCb) { if (wideCb.addEventListener) wideCb.addEventListener('change', place); else if (wideCb.addListener) wideCb.addListener(place); }
+      const telText = '+' + WHATSAPP.replace(/(\d{3})(?=\d)/g, '$1 ');
+      const say = (text, kind) => { cbMsg.textContent = text; cbMsg.className = 'cb-msg' + (kind ? ' is-' + kind : ''); };
+      const fail = (name, phone) => {
+        const text = [T.cbAsk, name ? T.cbName + name : '', T.cbTel + phone].concat(lines(picked())).filter(Boolean).join('\n') + tail;
+        say(T.cbFail, 'bad');
+        const a = document.createElement('a'); a.className = 'btn btn-line cb-wa'; a.href = wa(text); a.target = '_blank'; a.rel = 'noopener'; a.textContent = T.cbWa;
+        const or = document.createElement('span'); or.className = 'cb-or'; or.textContent = T.cbCall + ' ';
+        const c = document.createElement('a'); c.href = 'tel:+' + WHATSAPP; c.textContent = telText; or.appendChild(c);
+        cbMsg.appendChild(a); cbMsg.appendChild(or);
+      };
+      let busy = false;
+      const go = () => {
+        if (busy) return;
+        const name = cbName.value.trim().slice(0, 80), phone = cbPhone.value.trim().slice(0, 24), digits = phone.replace(/\D/g, '');
+        if (digits.length < 9 || digits.length > 15) { cbPhone.classList.add('is-bad'); cbPhone.setAttribute('aria-invalid', 'true'); say(T.cbPhone, 'bad'); cbPhone.focus(); return; }
+        if (framed) { say(T.cbPreview); return; }
+        busy = true; cbBtn.disabled = true; say(T.cbSending);
+        sendLead(Object.assign({ type: 'callback', name, phone, hp: cbHp ? cbHp.value.slice(0, 80) : '' }, picked())).then(ok => {
+          busy = false; cbBtn.disabled = false;
+          if (ok) { say(T.cbOk, 'ok'); cbName.value = ''; cbPhone.value = ''; } else fail(name, phone);
+        });
+      };
+      cbBtn.addEventListener('click', go);
+      cbName.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); cbPhone.focus(); } });
+      cbPhone.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); go(); } });
+      cbPhone.addEventListener('input', () => {
+        if (!cbPhone.classList.contains('is-bad')) return;
+        cbPhone.classList.remove('is-bad'); cbPhone.removeAttribute('aria-invalid'); say('');
+      });
+    }
+
     if (priceBox && typeof priceBox.showModal === 'function') {
       const openPrice = svc => {
         if (svc) { const box = [...form.querySelectorAll('input[name="svc"]')].find(i => i.value === svc); if (box) { box.checked = true; update(); } }
