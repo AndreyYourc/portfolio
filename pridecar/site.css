@@ -142,14 +142,15 @@ button{font:inherit;color:inherit}
   .lang a,.lang span{min-width:34px;color:var(--ash)}
   .lang [aria-current]{display:grid;color:var(--chalk);box-shadow:inset 0 -1px 0 var(--gold)}
 }
-/* между 900 и 1180 px в шапке тесно: пункты меню стоят плотнее, телефона нет */
-@media (min-width:900px) and (max-width:1179px){
+/* между 900 и 1240 px в шапке тесно: пункты меню стоят плотнее, телефона нет; до 960 px нет и пункта «Цены» (он есть в меню и в подвале) */
+@media (min-width:900px) and (max-width:959px){.nav .nav-p{display:none}}
+@media (min-width:900px) and (max-width:1239px){
   .bar-in{gap:18px}
   .nav{margin-left:4px}
   .nav a{padding:10px 8px;font-size:.875rem}
 }
 /* телефон в шапке появляется, когда рядом с меню, языком и кнопкой для него есть место */
-@media (min-width:1180px){
+@media (min-width:1240px){
   .bar-tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 }
 
@@ -198,13 +199,11 @@ button{font:inherit;color:inherit}
 @media (hover:hover){.btn-main:hover{background:#2a2622}.btn-sub:hover{border-color:var(--ink)}}
 
 /* ---------- прайд ---------- */
-/* Вывеска целиком, во всю ширину; под ней, как её третья строка, стоит «Вы в прайде». Кегль этой строки считается от её длины:
-   XL_* подставляет gen.py по ширине букв в шрифте, поэтому строка встаёт целиком на любом экране и на обоих языках. */
-.manifest{padding-top:clamp(40px,11vw,110px)}
-.manifest-pic{position:relative;margin:0 calc(var(--g)*-1);overflow:hidden;background:var(--coal)}
-.manifest-pic img{width:100%;height:auto}
-.manifest-pic::after{content:"";position:absolute;inset:0;background:var(--grain) 0 0/128px 128px;pointer-events:none}
-.manifest-h{margin-top:clamp(24px,5.5vw,46px)}
+/* Сразу под обложкой — объяснение названия и крупная строка «Вы в прайде». Отдельного фото вывески нет: вывеска уже есть на обложке.
+   Кегль крупной строки считается от её длины: XL_* подставляет gen.py по ширине букв в шрифте, поэтому строка встаёт целиком
+   на любом экране и на обоих языках. */
+.manifest{padding-top:clamp(30px,8.4vw,110px)}
+.manifest-h{margin:0}
 .manifest-h small{display:block;margin-bottom:.34em;font-size:clamp(.95rem,4.2vw,1.5rem);font-weight:560;letter-spacing:-.015em}
 .sign-xl{--fit:8.04;display:block;margin-left:-.035em;font-size:min(clamp(2.6rem,13.5vw,8.2rem),calc((min(100vw,var(--max)) - 2*var(--g))/var(--fit)));line-height:.86}
 .sign-xl br{display:none}
@@ -216,12 +215,6 @@ button{font:inherit;color:inherit}
 .facts-row b{font:560 .9375rem/1.3 var(--disp);letter-spacing:-.01em}
 .facts-row li>span{color:var(--ash);font-size:.9375rem;line-height:1.45}
 @media (max-width:389px){.facts-row li{grid-template-columns:1fr}}
-/* На телефоне вывеска выступает из темноты: верх кадра затемнён, и после обложки нет светлой кромки потолка встык с чёрным */
-@media (max-width:699px){
-  .manifest{padding-top:24px}
-  .manifest-pic::after{background:linear-gradient(180deg,var(--ink) 0,rgba(10,10,10,.74) 6%,rgba(10,10,10,.42) 13%,rgba(10,10,10,.16) 21%,rgba(10,10,10,0) 30%),var(--grain) 0 0/128px 128px}
-}
-@media (min-width:700px){.manifest-pic{margin:0;border-radius:var(--r)}}
 @media (min-width:900px){
   .manifest{padding-top:clamp(54px,6vw,110px)}
   .manifest-h small{margin-bottom:.5em}
@@ -318,15 +311,33 @@ button{font:inherit;color:inherit}
 .spec{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
 .spec li{position:relative;padding:11px 0 11px 24px;border-top:1px solid var(--line);line-height:1.45}
 .spec li::before{content:"";position:absolute;left:0;top:1.3em;width:11px;height:1.5px;background:var(--gold)}
-/* ссылка на ролик стоит сразу под рассказом, выше кнопки с ценой: сначала посмотреть, потом спрашивать */
-.pan-vid{margin:-8px 0 -4px}
+/* ссылка на ролик стоит под подписью к фото: кадр взят из этого ролика */
+.pan-vid{margin:4px 0 -8px}
 .pan-act{display:grid;gap:6px;margin-top:8px}
-.all{margin-top:clamp(46px,7vw,84px);padding-top:26px;border-top:1px solid var(--line)}
-.all h3{font-size:1.125rem;letter-spacing:-.015em}
-.all p{margin:6px 0 16px;color:var(--ash);font-size:.9375rem}
-.chips{list-style:none;display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0}
-.chip{display:inline-flex;align-items:center;min-height:44px;padding:8px 17px;border:1px solid var(--line-2);border-radius:999px;font-size:.9375rem;line-height:1.3;text-decoration:none;transition:border-color .16s,background-color .16s}
-.chip:active{background:rgba(244,241,234,.1)}
+/* ---------- цены ---------- */
+/* Три раздела с ценами и сроками из таблицы студии. Строка открывает окно заявки с отмеченной услугой.
+   На телефоне раздел раскрывается по нажатию (в закрытом виде видна нижняя цена раздела), на широком экране открыты все три. */
+.tariff{margin-top:clamp(46px,7vw,84px);padding-top:26px;border-top:1px solid var(--line)}
+.tariff-head h3{font-size:1.125rem;letter-spacing:-.015em}
+.tariff-head p{max-width:36em;margin:6px 0 18px;color:var(--ash);font-size:.9375rem}
+.t-cols{border-top:1px solid var(--line)}
+.t-group{border-bottom:1px solid var(--line)}
+.t-group summary{position:relative;display:grid;gap:3px;padding:15px 40px 16px 0;cursor:pointer;list-style:none}
+.t-group summary::-webkit-details-marker{display:none}
+.t-group summary::before,.t-group summary::after{content:"";position:absolute;right:4px;top:50%;width:13px;height:1.5px;background:var(--gold);transition:transform .2s}
+.t-group summary::after{transform:rotate(90deg)}
+.t-group[open] summary::after{transform:rotate(0)}
+.t-group summary b{font:560 1.0625rem/1.25 var(--disp);letter-spacing:-.015em}
+.t-group summary>span{color:var(--ash);font-size:.875rem;line-height:1.4}
+.t-list{list-style:none;margin:0;padding:0 0 8px}
+.t-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:4px 16px;padding:11px 0 12px;border-top:1px solid var(--line);text-decoration:none}
+.t-row:active{background:rgba(244,241,234,.05)}
+.t-name{display:grid;gap:2px}
+.t-name b{font-weight:600;line-height:1.3;transition:color .16s}
+.t-name>span{color:var(--ash);font-size:.8125rem;line-height:1.4}
+.t-row em{font-style:normal;font-weight:600;font-size:.9375rem;white-space:nowrap}
+.t-row .t-ask{max-width:9.2em;white-space:normal;text-align:right;line-height:1.3;color:var(--soft)}
+@media (hover:hover){.t-row:hover .t-name b{color:var(--gold)}}
 @media (min-width:700px){
   .pan-pic{margin:0}
   .pan-pic .plate{border-radius:var(--r)}
@@ -338,11 +349,17 @@ button{font:inherit;color:inherit}
   .tabs{min-width:460px}
   .pan{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:7.5%;align-items:center}
   .pan-text{gap:20px}
-  .all{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:start}
-  .all p{margin-bottom:0}
-  .all .chips{grid-column:2;grid-row:1 / span 2}
+  .tariff-head{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px;align-items:baseline;margin-bottom:26px}
+  .tariff-head p{margin:0}
+  .t-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(28px,3.4vw,48px);align-items:start;border-top:0}
+  .t-group{border-bottom:0}
+  .t-group summary{padding:0 0 14px;cursor:default}
+  .t-group summary::before,.t-group summary::after{display:none}
+  .t-group summary b{font-size:1.1875rem}
+  .t-group summary>span{display:none}
+  .t-list{padding:0;border-bottom:1px solid var(--line)}
 }
-@media (hover:hover){.chip:hover{border-color:var(--chalk)}.tabs button:hover{color:var(--chalk)}.tabs button[aria-selected="true"]:hover{color:var(--ink)}}
+@media (hover:hover){.tabs button:hover{color:var(--chalk)}.tabs button[aria-selected="true"]:hover{color:var(--ink)}}
 
 /* ---------- до и после ---------- */
 .ba{--x:50%;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
@@ -533,6 +550,11 @@ button{font:inherit;color:inherit}
 .row b{font:560 clamp(1.1rem,4.7vw,1.45rem)/1.16 var(--disp);letter-spacing:-.018em;text-wrap:balance;transition:color .16s}
 .row>span{grid-column:1;color:var(--ash);font-size:.9375rem;line-height:1.45}
 .row .ico{grid-column:2;grid-row:1 / span 2;width:22px;height:22px;color:var(--gold);transition:transform .2s}
+/* цена и срок в строке услуги: на телефоне под описанием, на широком экране отдельной колонкой справа */
+.row-meta{grid-column:1;display:flex;flex-wrap:wrap;gap:2px 14px;margin-top:5px;font-size:.9375rem;line-height:1.4}
+.row-meta em{font-style:normal;font-weight:600;white-space:nowrap}
+.row-meta i{font-style:normal;color:var(--ash)}
+.row-p .ico{grid-row:1 / span 3}
 .case-grid{display:grid;gap:22px}
 .case-text{display:grid;gap:18px;align-content:start}
 .case-pic{margin:0}
@@ -550,6 +572,9 @@ button{font:inherit;color:inherit}
   .row{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:24px;padding:21px 0 22px}
   .row>span{grid-column:2;grid-row:1;font-size:1rem}
   .row .ico{grid-column:3;grid-row:1}
+  .row-p{grid-template-columns:minmax(0,5fr) minmax(0,5fr) minmax(9em,auto) auto}
+  .row-p .row-meta{grid-column:3;grid-row:1;display:grid;justify-items:end;gap:2px;margin:0;text-align:right}
+  .row-p .ico{grid-column:4;grid-row:1}
   .case-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:7%;align-items:center}
   .case-grid.no-pic{grid-template-columns:minmax(0,1fr)}
   .no-pic .case-text{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:24px;align-items:start}
