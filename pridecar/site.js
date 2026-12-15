@@ -197,11 +197,17 @@
     const [prev, next] = box.querySelectorAll('button');
     const stepW = () => { const li = rail.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
     const go = dir => rail.scrollBy({ left: dir * stepW() * 2, behavior: calm ? 'auto' : 'smooth' });
+    const bar = document.querySelector('.rail-bar[data-for="' + box.dataset.for + '"]');
     const sync = () => {
       const max = rail.scrollWidth - rail.clientWidth;
       prev.disabled = rail.scrollLeft < 8;
       next.disabled = rail.scrollLeft > max - 8;
       box.style.visibility = max < 8 ? 'hidden' : '';
+      if (bar) {
+        bar.hidden = max < 8;
+        bar.style.setProperty('--w', Math.max(14, rail.clientWidth / rail.scrollWidth * 100).toFixed(1) + '%');
+        bar.style.setProperty('--p', max > 0 ? Math.min(1, Math.max(0, rail.scrollLeft / max)).toFixed(3) : '0');
+      }
     };
     prev.addEventListener('click', () => go(-1));
     next.addEventListener('click', () => go(1));
