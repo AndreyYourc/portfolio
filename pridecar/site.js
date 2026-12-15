@@ -32,7 +32,7 @@
     const m = window.webkit && window.webkit.messageHandlers, vv = window.visualViewport, bar = document.querySelector('.bar');
     const box = document.createElement('pre');
     box.style.cssText = 'margin:0;padding:12px 16px;background:#fff;color:#000;font:12px/1.45 monospace;white-space:pre-wrap;word-break:break-all;position:relative;z-index:30';
-    box.textContent = ['режим: ' + root.className, 'шапка: ' + (bar ? getComputedStyle(bar).position : 'нет'),
+    box.textContent = ['версия: ' + (root.getAttribute('data-v') || 'нет'), 'режим: ' + root.className, 'шапка: ' + (bar ? getComputedStyle(bar).position : 'нет'),
       'TelegramWebviewProxy: ' + !!window.TelegramWebviewProxy, 'contentInterface: ' + !!(m && m.contentInterface), 'performAction: ' + !!(m && m.performAction),
       'окно: ' + innerWidth + '×' + innerHeight + (vv ? ', видимая часть ' + Math.round(vv.width) + '×' + Math.round(vv.height) + ' со сдвигом ' + Math.round(vv.offsetTop) : ''),
       'экран: ' + screen.width + '×' + screen.height + ', плотность ' + devicePixelRatio, navigator.userAgent].join('\n');

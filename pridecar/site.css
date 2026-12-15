@@ -216,6 +216,11 @@ button{font:inherit;color:inherit}
 .facts-row b{font:560 .9375rem/1.3 var(--disp);letter-spacing:-.01em}
 .facts-row li>span{color:var(--ash);font-size:.9375rem;line-height:1.45}
 @media (max-width:389px){.facts-row li{grid-template-columns:1fr}}
+/* На телефоне вывеска выступает из темноты: верх кадра затемнён, и после обложки нет светлой кромки потолка встык с чёрным */
+@media (max-width:699px){
+  .manifest{padding-top:24px}
+  .manifest-pic::after{background:linear-gradient(180deg,var(--ink) 0,rgba(10,10,10,.74) 6%,rgba(10,10,10,.42) 13%,rgba(10,10,10,.16) 21%,rgba(10,10,10,0) 30%),var(--grain) 0 0/128px 128px}
+}
 @media (min-width:700px){.manifest-pic{margin:0;border-radius:var(--r)}}
 @media (min-width:900px){
   .manifest{padding-top:clamp(54px,6vw,110px)}
