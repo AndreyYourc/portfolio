@@ -225,8 +225,13 @@
   document.querySelectorAll('.arrows[data-for]').forEach(box => {
     const rail = $(box.dataset.for); if (!rail) return;
     const [prev, next] = box.querySelectorAll('button');
-    const stepW = () => { const li = rail.querySelector('li'); return li ? li.getBoundingClientRect().width + 14 : 300; };
-    const go = dir => rail.scrollBy({ left: dir * stepW() * 2, behavior: calm ? 'auto' : 'smooth' });
+    /* стрелка сдвигает ленту на две карточки и ставит её ровно по началу карточки */
+    const go = dir => {
+      const lis = [...rail.children].filter(el => el.tagName === 'LI'); if (!lis.length) return;
+      const pos = lis.map(li => li.offsetLeft - lis[0].offsetLeft), max = rail.scrollWidth - rail.clientWidth;
+      let i = 0; pos.forEach((p, k) => { if (Math.abs(p - rail.scrollLeft) < Math.abs(pos[i] - rail.scrollLeft)) i = k; });
+      rail.scrollTo({ left: Math.min(max, pos[Math.max(0, Math.min(lis.length - 1, i + dir * 2))]), behavior: calm ? 'auto' : 'smooth' });
+    };
     const bar = document.querySelector('.rail-bar[data-for="' + box.dataset.for + '"]');
     const sync = () => {
       const max = rail.scrollWidth - rail.clientWidth;

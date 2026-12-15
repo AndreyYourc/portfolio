@@ -246,10 +246,13 @@ button{font:inherit;color:inherit}
 .arrows button{width:48px;height:48px;padding:0;display:grid;place-items:center;background:none;border:1px solid var(--line-2);border-radius:50%;cursor:pointer;transition:border-color .16s,opacity .16s}
 .arrows button:hover:not(:disabled){border-color:var(--chalk)}
 .arrows button:disabled{opacity:.3;cursor:default}
-.rail{--rg:10px;list-style:none;display:flex;gap:var(--rg);margin:0;padding:2px var(--edge);overflow-x:auto;scroll-snap-type:x proximity;scroll-padding-inline:var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
+/* Лента листается по одной карточке: после движения пальца следующая машина сама встаёт на место, тянуть ленту не нужно.
+   На сенсорном экране сильный взмах тоже сдвигает ровно на одну карточку (scroll-snap-stop), как в ленте коротких видео. */
+.rail{--rg:10px;list-style:none;display:flex;gap:var(--rg);margin:0;padding:2px var(--edge);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--edge);scrollbar-width:none;overscroll-behavior-x:contain}
 .rail::-webkit-scrollbar{display:none}
 .rail::after{content:"";flex:0 0 1px;margin-left:calc(var(--rg)*-1)}
 .rail li{min-width:0;scroll-snap-align:start}
+@media (pointer:coarse){.rail li{scroll-snap-stop:always}}
 .cars li{flex:0 0 min(74vw,366px)}
 .cars li:nth-child(even){padding-top:38px}
 .cars figcaption{display:grid;gap:3px;padding-top:12px}
