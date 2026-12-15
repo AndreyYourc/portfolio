@@ -73,15 +73,15 @@ button{font:inherit;color:inherit}
 }
 
 /* ---------- шапка и меню ---------- */
-/* Во встроенном браузере Telegram на iPhone страница видна и выше окна просмотра, под адресной плашкой:
-   окно начинается ниже плашки, а его содержимое не обрезается. Шапка прилипает к верху окна, и над ней
-   просвечивает прокрученная страница: шапка будто висит в воздухе. Поэтому фон шапки продолжен вверх (::before).
-   transform здесь обязателен: слой без него Safari обрезает по границе документа в момент загрузки
-   (RenderLayerBacking::updateCompositedBounds) и при прокрутке пальцем не пересчитывает, так что продолжение
-   не рисовалось. Слой с transform не обрезается. То же сделано для затемнения под окнами (dialog::backdrop). */
-.bar{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid var(--line);transform:translateZ(0)}
-.bar::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:240px;background:var(--ink)}
-dialog::backdrop{top:-240px;bottom:-240px;transform:translateZ(0)}
+/* Встроенный браузер Telegram на iPhone рисует страницу и выше своего окна, под адресной плашкой
+   (окно начинается ниже плашки и не обрезает содержимое). Прилипшая шапка там висит в воздухе: над ней видна
+   прокрученная страница. Поэтому в этом браузере шапка не прилипает, а уходит вверх вместе со страницей,
+   а открытое окно (меню, заявка, ролик) на время прячет страницу, чтобы она не просвечивала над ним.
+   Класс tg на <html> ставит скрипт в <head>, класс modal — скрипт сайта, пока открыто любое окно. */
+.bar{position:sticky;top:0;z-index:20;background:var(--ink);border-bottom:1px solid var(--line)}
+.tg{scroll-padding-top:14px}
+.tg .bar{position:relative}
+.tg.modal .bar,.tg.modal main,.tg.modal .foot{visibility:hidden}
 .bar-in{display:flex;align-items:center;gap:12px;min-height:60px}
 .mark{display:flex;align-items:center;gap:10px;margin-right:auto;text-decoration:none}
 .mark img{width:25px;height:30px}
@@ -439,7 +439,6 @@ dialog::backdrop{top:-240px;bottom:-240px;transform:translateZ(0)}
 .price{inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:var(--ink);color:var(--chalk);overflow:hidden}
 .price[open]{display:flex;animation:show .2s both}
 .price::backdrop{background:rgba(0,0,0,.82)}
-@media (max-width:699px){.price::backdrop{background:var(--ink)}}
 .sheet{display:flex;flex-direction:column;width:100%;min-height:0}
 .price-top{flex:none;display:flex;align-items:center;justify-content:space-between;min-height:60px;padding:0 6px 0 var(--g);border-bottom:1px solid var(--line)}
 .price-top h2{font-size:1.125rem;letter-spacing:-.015em}

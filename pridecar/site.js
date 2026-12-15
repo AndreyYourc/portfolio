@@ -10,6 +10,28 @@
   const framed = window.self !== window.top;
   const hasIO = 'IntersectionObserver' in window;
 
+  /* Пока открыто любое окно (меню, заявка, ролик), у страницы есть класс modal. Он нужен во встроенном браузере
+     Telegram: там страница видна над окном, и на это время она прячется (см. стили .tg.modal). */
+  const root = document.documentElement;
+  if (window.MutationObserver) {
+    const syncModal = () => root.classList.toggle('modal', !!document.querySelector('dialog[open]'));
+    const watch = new MutationObserver(syncModal);
+    document.querySelectorAll('dialog').forEach(d => watch.observe(d, { attributes: true, attributeFilter: ['open'] }));
+  }
+
+  /* Служебное: адрес с ?debug=1 показывает сверху, каким браузером страница себя считает. Нужно, чтобы по одному
+     скриншоту с телефона понять, сработало ли распознавание встроенного браузера. */
+  if (/[?&]debug=1/.test(location.search)) {
+    const m = window.webkit && window.webkit.messageHandlers, vv = window.visualViewport, bar = document.querySelector('.bar');
+    const box = document.createElement('pre');
+    box.style.cssText = 'margin:0;padding:12px 16px;background:#fff;color:#000;font:12px/1.45 monospace;white-space:pre-wrap;word-break:break-all;position:relative;z-index:30';
+    box.textContent = ['режим: ' + root.className, 'шапка: ' + (bar ? getComputedStyle(bar).position : 'нет'),
+      'TelegramWebviewProxy: ' + !!window.TelegramWebviewProxy, 'contentInterface: ' + !!(m && m.contentInterface), 'performAction: ' + !!(m && m.performAction),
+      'окно: ' + innerWidth + '×' + innerHeight + (vv ? ', видимая часть ' + Math.round(vv.width) + '×' + Math.round(vv.height) + ' со сдвигом ' + Math.round(vv.offsetTop) : ''),
+      'экран: ' + screen.width + '×' + screen.height + ', плотность ' + devicePixelRatio, navigator.userAgent].join('\n');
+    document.body.insertBefore(box, document.body.firstChild);
+  }
+
   /* В предпросмотре внутри Claude страницы услуг открываются на живом сайте: там между файлами не походить */
   if (framed) document.documentElement.classList.add('framed');
   if (framed) document.querySelectorAll('a[href]').forEach(a => {
