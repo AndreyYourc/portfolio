@@ -113,9 +113,12 @@ button{font:inherit;color:inherit}
   .nav a{padding:10px 12px;color:var(--ash);font-size:.9375rem;text-decoration:none;white-space:nowrap;transition:color .16s}
   .nav a:hover,.nav a[aria-current]{color:var(--chalk)}
   .nav a[aria-current]{box-shadow:inset 0 -1px 0 var(--gold)}
-  .bar-tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
   .btn-s{min-height:42px;padding:8px 20px;font-size:.875rem}
   .menu-btn{display:none}
+}
+/* телефон в шапке появляется, когда рядом с меню и кнопкой для него есть место */
+@media (min-width:1100px){
+  .bar-tel{display:inline-flex;align-items:center;min-height:44px;font-weight:600;font-size:.9375rem;text-decoration:none;white-space:nowrap;font-variant-numeric:tabular-nums}
 }
 
 /* ---------- кадры: одна рамка и одно зерно на все снимки ---------- */
@@ -208,7 +211,6 @@ button{font:inherit;color:inherit}
 .cars figcaption b{font:560 .9375rem/1.25 var(--disp);letter-spacing:-.012em}
 .cars figcaption>span{color:var(--ash);font-size:.8125rem;line-height:1.4}
 /* ролик: фото целиком, название и кнопка под ним, поверх кадра ничего нет */
-.reel li{flex:0 0 min(70vw,318px)}
 .vid{display:block;text-decoration:none}
 .vid .plate{display:block}
 .vid-cap{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;align-items:start;padding-top:12px}
@@ -217,6 +219,22 @@ button{font:inherit;color:inherit}
 .vid-text{display:grid;gap:3px;padding-top:1px}
 .vid-text strong{font:560 .9375rem/1.25 var(--disp);letter-spacing:-.012em}
 .vid-text>span{color:var(--ash);font-size:.8125rem;line-height:1.4}
+/* ещё проекты на видео: заголовок слева, проекты справа; у каждого фото целиком и рядом — что сделали */
+.more-grid{display:grid;gap:22px}
+.more{list-style:none;display:grid;gap:18px;margin:0;padding:0}
+.proj{display:grid;grid-template-columns:minmax(0,42%) minmax(0,1fr);gap:18px;align-items:center;text-decoration:none}
+.proj .plate{display:block}
+.proj-text{display:grid;gap:5px;justify-items:start}
+.proj-text strong{font:560 1.0625rem/1.25 var(--disp);letter-spacing:-.012em}
+.proj-text>span:not(.lnk){color:var(--ash);font-size:.9375rem;line-height:1.45}
+.proj-text .lnk{margin-top:6px}
+@media (hover:hover){.proj:hover .lnk{text-decoration-color:var(--gold)}.proj:hover .lnk-play .ico{border-color:var(--gold)}}
+@media (min-width:900px){
+  .more-grid{grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:24px}
+  .more-grid .h-l{font-size:clamp(1.5rem,3.1vw,2.75rem)}
+  .more{gap:28px}
+  .proj{grid-template-columns:minmax(0,236px) minmax(0,1fr);gap:30px}
+}
 .player{--w:max(288px,min(560px,calc(100vw - 16px),calc((100vh - 170px)*.8)));width:var(--w);max-width:none;max-height:none;padding:0;border:1px solid var(--line-2);border-radius:8px;background:var(--ink);color:var(--chalk);overflow:hidden}
 @supports (height:100dvh){.player{--w:max(288px,min(560px,calc(100vw - 16px),calc((100dvh - 170px)*.8)))}}
 .player::backdrop{background:rgba(0,0,0,.88)}
@@ -345,25 +363,47 @@ button{font:inherit;color:inherit}
   .faq-grid .h-l{font-size:clamp(1.5rem,3.1vw,2.75rem)}
 }
 
-/* ---------- приезжайте: фасад, адрес и кнопки одной сценой ---------- */
+/* ---------- приезжайте: приглашение, карта 2ГИС и контакты ---------- */
 .come{padding-bottom:clamp(64px,9vw,120px)}
 .come-grid{display:grid;gap:26px}
-.come-pic{margin:0 calc(var(--g)*-1)}
-.come-pic img{width:100%;height:auto}
-.come-pic .cap{padding:4px var(--g) 0}
 .come .sign-l{font-size:clamp(1.25rem,6.5vw,2.6rem)}
-.come-text .lead{margin-top:14px;color:var(--soft)}
-.come-text .facts{margin-top:24px}
-.come-text .cta-row{margin-top:26px}
-.come-text .links{margin-top:8px}
+.come-head .lead{margin-top:14px;color:var(--soft)}
+.come-map{margin:0 calc(var(--g)*-1)}
+.come-info .facts{margin-top:0}
+.come-info .cta-row{margin-top:26px}
+.come-info .links{margin-top:8px}
+/* Карта — официальный виджет 2ГИС с карточкой студии. Пока он грузится, и там, где чужие окна запрещены, на его месте адрес.
+   Виджет рисует карточку шириной 385 px в 60 px от левого края. На узком экране скрипт прячет левую полосу с кнопками масштаба
+   и уменьшает виджет целиком, поэтому карточка всегда видна полностью. Высота блока на телефоне следует за этим масштабом. */
+.map{position:relative;display:grid;overflow:hidden;background:var(--coal);isolation:isolate}
+.js .map:not(.off){height:min(470px,117.5vw)}
+.map-card{display:grid;place-content:center;justify-items:center;gap:5px;padding:46px 24px;text-align:center}
+.map-card .ico{width:30px;height:30px;margin-bottom:9px;color:var(--gold)}
+.map-card strong{font:560 1.125rem/1.2 var(--disp);letter-spacing:-.015em}
+.map-card>span{color:var(--ash);font-size:.9375rem}
+.map-note{display:none;max-width:25em;margin-top:16px;color:var(--ash);font-size:.8125rem;line-height:1.45}
+.framed .map-note{display:block}
+.map iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;opacity:0;transition:opacity .5s}
+.map.ready iframe{opacity:1}
+.map.ready .map-card{visibility:hidden}
+.map-cover{position:absolute;inset:0;z-index:2;display:none;align-items:flex-start;justify-content:flex-end;padding:5px;border:0;background:none;cursor:pointer}
+.map-cover:focus-visible{outline-offset:-4px}
+.map.ready .map-cover{display:flex}
+.map.live .map-cover{display:none}
+/* подсказка стоит в полосе карты над карточкой 2ГИС; на узком экране полоса ниже, поэтому и подсказка меньше */
+.map-cover span{padding:6px 11px;border-radius:999px;background:rgba(10,10,10,.84);color:var(--chalk);font:600 .75rem/1.2 var(--body)}
+@media (min-width:400px){.map-cover{padding:7px}.map-cover span{padding:8px 13px;font-size:.8125rem}}
 @media (min-width:700px){
-  .come-pic{margin:0}
-  .come-pic .cap{padding-inline:5%}
+  .come-map{margin:0}
+  .map{border-radius:var(--r)}
+  .js .map:not(.off){height:470px}
 }
 @media (min-width:900px){
-  .come-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6%;align-items:center}
-  .come-pic{grid-column:2;grid-row:1}
-  .come-text{grid-column:1;grid-row:1}
+  .come-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"head map" "info map";column-gap:6%;row-gap:30px;align-items:start}
+  .come-head{grid-area:head}
+  .come-info{grid-area:info}
+  .come-map{grid-area:map;align-self:stretch;display:grid}
+  .js .map:not(.off){height:auto;min-height:470px}
   .come .sign-l{font-size:clamp(1.6rem,2.6vw,2.35rem)}
 }
 
@@ -376,26 +416,14 @@ button{font:inherit;color:inherit}
 .foot ul{list-style:none;margin:0;padding:0;display:grid;gap:2px;color:var(--soft);font-size:.9375rem}
 .foot li{padding:4px 0}
 .foot li a{display:inline-block;padding:2px 0;text-decoration:none}
-.legal{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
-.legal dl{display:grid;gap:7px;margin:0;color:var(--soft);font-size:.875rem;line-height:1.45}
-.legal dl>div{display:grid;grid-template-columns:minmax(0,11.2em) minmax(0,1fr);gap:14px}
-.legal dt{color:var(--ash)}
-.legal dd{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
-.legal p{margin-top:12px;font-size:.875rem}
-.legal a{color:var(--soft);text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
-@media (max-width:389px){.legal dl>div{grid-template-columns:1fr;gap:1px}}
-@media (min-width:900px){
-  .legal{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6.9fr);column-gap:24px}
-  .legal h4{grid-column:1;grid-row:1 / span 2}
-  .legal dl,.legal p{grid-column:2}
-}
-@media (hover:hover){.legal a:hover{color:var(--chalk);text-decoration-color:var(--gold)}}
-.foot-end{margin-top:26px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--ash);font-size:.8125rem}
+.foot-end{margin-top:34px;padding:18px 0 0;border-top:1px solid var(--line);color:var(--ash);font-size:.8125rem;line-height:1.55}
+.foot-end a{color:inherit;text-decoration:underline;text-decoration-color:var(--line-2);text-underline-offset:4px}
+@media (hover:hover){.foot-end a:hover{color:var(--chalk);text-decoration-color:var(--gold)}}
 .foot-sign{position:relative;margin:26px 0 0;padding:0 0 26px;font:400 calc((min(100vw,var(--max)) - 2*var(--g))/5.8)/.8 "PC Sign",var(--body);letter-spacing:.02em;white-space:nowrap;text-align:center;color:#191919;user-select:none}
 .foot-sign>span{display:block}
 .stripes{display:block;width:58%;height:.085em;margin:.13em auto 0;transform:skewX(-28deg);background:linear-gradient(var(--red),var(--red)) 100% 0/66% 46% no-repeat,linear-gradient(#2a2826,#2a2826) 0 100%/72% 34% no-repeat;opacity:.9}
 @media (min-width:900px){
-  .foot-grid{grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2.3fr));gap:24px}
+  .foot-grid{grid-template-columns:minmax(0,6fr) repeat(2,minmax(0,3fr));gap:24px}
   .foot-grid>div:first-child{grid-column:auto}
 }
 @media (hover:hover){.foot li a:hover{color:var(--chalk);text-decoration:underline;text-underline-offset:5px}}
@@ -455,7 +483,7 @@ button{font:inherit;color:inherit}
 .row .ico{grid-column:2;grid-row:1 / span 2;width:22px;height:22px;color:var(--gold);transition:transform .2s}
 .case-grid{display:grid;gap:22px}
 .case-text{display:grid;gap:18px;align-content:start}
-.case-pic{display:none;margin:0}
+.case-pic{margin:0}
 @media (min-width:700px){
   .cover-pic{margin:0}
   .cover-pic .plate{border-radius:var(--r)}
@@ -470,9 +498,11 @@ button{font:inherit;color:inherit}
   .row{grid-template-columns:minmax(0,5fr) minmax(0,6fr) auto;gap:24px;padding:21px 0 22px}
   .row>span{grid-column:2;grid-row:1;font-size:1rem}
   .row .ico{grid-column:3;grid-row:1}
-  .case-grid{grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:8%;align-items:center}
-  .case-grid.no-pic{grid-template-columns:minmax(0,8fr) minmax(0,4fr)}
-  .case-pic{display:block}
+  .case-grid{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:7%;align-items:center}
+  .case-grid.no-pic{grid-template-columns:minmax(0,1fr)}
+  .no-pic .case-text{grid-template-columns:minmax(0,4fr) minmax(0,8fr);column-gap:24px;align-items:start}
+  .no-pic .case-text .h-l{grid-row:1 / span 2;font-size:clamp(1.5rem,3.1vw,2.75rem)}
+  .no-pic .case-text .spec,.no-pic .case-text .links{grid-column:2}
 }
 @media (hover:hover){.row:hover b{color:var(--gold)}.row:hover .ico{transform:translateX(6px)}}
 

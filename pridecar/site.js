@@ -11,6 +11,7 @@
   const hasIO = 'IntersectionObserver' in window;
 
   /* В предпросмотре внутри Claude страницы услуг открываются на живом сайте: там между файлами не походить */
+  if (framed) document.documentElement.classList.add('framed');
   if (framed) document.querySelectorAll('a[href]').forEach(a => {
     const h = a.getAttribute('href');
     if (/^[a-z-]+\.html(#[\w-]*)?$/.test(h)) a.href = LIVE + h;
@@ -216,6 +217,57 @@
     window.addEventListener('resize', sync);
     sync();
   });
+
+  /* ===== Карта 2ГИС =====
+     Официальный виджет 2ГИС с карточкой студии: адрес, часы, вход, маршрут. Грузится, когда до блока осталось меньше экрана.
+     Пока по карте не нажали, она не перехватывает прокрутку страницы. В предпросмотре внутри Claude чужие окна запрещены,
+     поэтому там на месте карты остаётся адрес. */
+  const mapBox = $('map');
+  if (mapBox && framed) mapBox.classList.add('off');
+  if (mapBox && !framed) {
+    const d = mapBox.dataset;
+    const src = 'https://widgets.2gis.com/widget?type=firmsonmap&options=' + encodeURIComponent(JSON.stringify(
+      { pos: { lat: +d.lat, lon: +d.lon, zoom: 16 }, opt: { city: d.city }, org: d.org }));
+    let frame = null;
+    /* Карточка в виджете шириной 385 px и стоит в 60 px от левого края. В блоке уже 470 px прячем левую полосу с кнопками
+       масштаба (55 px), а в блоке уже 400 px ещё и уменьшаем виджет целиком: карточка всегда видна полностью. */
+    const fit = () => {
+      if (!frame) return;
+      const w = mapBox.clientWidth, h = mapBox.clientHeight;
+      if (!w || !h) return;
+      const hide = w < 470 ? 55 : 0, k = w < 400 ? w / 400 : 1;
+      frame.style.width = (hide ? Math.max(455, Math.round(w / k) + hide) : w) + 'px';
+      frame.style.height = Math.round(h / k) + 'px';
+      frame.style.transform = 'translateX(' + (-hide * k).toFixed(2) + 'px) scale(' + k.toFixed(4) + ')';
+    };
+    const start = () => {
+      if (frame) return;
+      frame = document.createElement('iframe');
+      frame.title = 'Карта 2ГИС: PrideCar, улица Абсамата Масалиева, 246а';
+      frame.addEventListener('load', () => mapBox.classList.add('ready'), { once: true });
+      mapBox.appendChild(frame);
+      fit();
+      frame.src = src;
+      const cover = document.createElement('button');
+      cover.type = 'button'; cover.className = 'map-cover';
+      cover.innerHTML = '<span>Нажмите, чтобы двигать карту</span>';
+      cover.addEventListener('click', () => { mapBox.classList.add('live'); frame.focus(); });
+      mapBox.appendChild(cover);
+      mapBox.addEventListener('mouseleave', () => mapBox.classList.remove('live'));
+      if ('ResizeObserver' in window) new ResizeObserver(fit).observe(mapBox); else window.addEventListener('resize', fit);
+    };
+    /* Сначала проверяем, что 2ГИС отвечает. Если сеть или блокировщик его не пускают, на месте карты остаётся адрес. */
+    const tryStart = () => {
+      if (!window.fetch) return start();
+      fetch(src, { mode: 'no-cors', credentials: 'omit' }).then(start, () => mapBox.classList.add('off'));
+    };
+    if (hasIO) {
+      const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); tryStart(); } }, { rootMargin: '900px 0px' });
+      near.observe(mapBox);
+      /* карта ушла с экрана больше чем наполовину — снова не мешает листать страницу */
+      new IntersectionObserver(es => { if (es[0].intersectionRatio < .5) mapBox.classList.remove('live'); }, { threshold: [0, .5] }).observe(mapBox);
+    } else tryStart();
+  }
 
   /* ===== Видео прямо на сайте =====
      На своём домене ролик открывается в окне поверх страницы (встроенный плеер Instagram).
