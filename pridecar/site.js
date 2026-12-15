@@ -2,7 +2,14 @@
   /* ===== Настройки. Номер WhatsApp меняется здесь и подставляется во все кнопки ===== */
   const WHATSAPP = '996501991100';
   const LIVE = 'https://andreyyourchenko.com/pridecar/';
-  const HELLO = document.body.dataset.hello || 'Здравствуйте! Хочу узнать стоимость работ для своей машины.';
+  /* Строки, которые подставляет скрипт, приходят со страницы на её языке (window.PCT); ниже — русские на случай, если их нет */
+  const T = Object.assign({
+    hello: 'Здравствуйте! Хочу узнать стоимость работ для своей машины.', ask: 'Здравствуйте! Прошу рассчитать стоимость.',
+    svc: 'Услуги: ', car: 'Автомобиль: ', when: 'Когда: ', src: 'Источник: ',
+    empty: 'Пока ничего не отмечено. Можно отправить и так: остальное уточним в чате.',
+    mapHint: 'Нажмите, чтобы двигать карту', mapTitle: 'Карта 2ГИС: PrideCar, улица Абсамата Масалиева, 246а'
+  }, window.PCT || {});
+  const HELLO = document.body.dataset.hello || T.hello;
 
   const wa = text => 'https://wa.me/' + WHATSAPP + '?text=' + encodeURIComponent(text);
   const $ = id => document.getElementById(id);
@@ -36,7 +43,7 @@
   if (framed) document.documentElement.classList.add('framed');
   if (framed) document.querySelectorAll('a[href]').forEach(a => {
     const h = a.getAttribute('href');
-    if (/^[a-z-]+\.html(#[\w-]*)?$/.test(h)) a.href = LIVE + h;
+    if (/^(?:ky\/)?[a-z-]+\.html(#[\w-]*)?$/.test(h)) a.href = LIVE + h;
   });
 
   /* Метка источника: если на сайт пришли по ссылке с utm_source, она попадёт в текст заявки */
@@ -44,7 +51,7 @@
   try {
     const q = new URLSearchParams(location.search);
     const src = (q.get('utm_source') || '').slice(0, 40), camp = (q.get('utm_campaign') || '').slice(0, 60);
-    if (src) tail = '\nИсточник: ' + src + (camp ? ' / ' + camp : '');
+    if (src) tail = '\n' + T.src + src + (camp ? ' / ' + camp : '');
   } catch (e) {}
   document.querySelectorAll('.js-wa').forEach(a => { a.href = wa(HELLO + tail); });
 
@@ -82,11 +89,11 @@
       const model = car.value.trim().slice(0, 80);
       const whenEl = form.querySelector('input[name="when"]:checked');
       const shown = [];
-      if (svc.length) shown.push('Услуги: ' + svc.join(', '));
-      if (model) shown.push('Автомобиль: ' + model);
-      if (whenEl) shown.push('Когда: ' + whenEl.value);
-      send.href = wa((shown.length ? 'Здравствуйте! Прошу рассчитать стоимость.\n' + shown.join('\n') : HELLO) + tail);
-      sum.textContent = shown.length ? shown.join('\n') : 'Пока ничего не отмечено. Можно отправить и так: остальное уточним в чате.';
+      if (svc.length) shown.push(T.svc + svc.join(', '));
+      if (model) shown.push(T.car + model);
+      if (whenEl) shown.push(T.when + whenEl.value);
+      send.href = wa((shown.length ? T.ask + '\n' + shown.join('\n') : HELLO) + tail);
+      sum.textContent = shown.length ? shown.join('\n') : T.empty;
     };
     form.addEventListener('input', update);
     form.addEventListener('change', update);
@@ -245,7 +252,9 @@
      Пока по карте не нажали, она не перехватывает прокрутку страницы. В предпросмотре внутри Claude чужие окна запрещены,
      поэтому там на месте карты остаётся адрес. */
   const mapBox = $('map');
-  if (mapBox && framed) mapBox.classList.add('off');
+  /* карты нет (предпросмотр, блокировщик, нет сети): остаётся адрес и появляется ссылка «Открыть в 2ГИС» */
+  const noMap = () => { mapBox.classList.add('off'); document.documentElement.classList.add('nomap'); };
+  if (mapBox && framed) noMap();
   if (mapBox && !framed) {
     const d = mapBox.dataset;
     const src = 'https://widgets.2gis.com/widget?type=firmsonmap&options=' + encodeURIComponent(JSON.stringify(
@@ -265,14 +274,14 @@
     const start = () => {
       if (frame) return;
       frame = document.createElement('iframe');
-      frame.title = 'Карта 2ГИС: PrideCar, улица Абсамата Масалиева, 246а';
+      frame.title = T.mapTitle;
       frame.addEventListener('load', () => mapBox.classList.add('ready'), { once: true });
       mapBox.appendChild(frame);
       fit();
       frame.src = src;
       const cover = document.createElement('button');
       cover.type = 'button'; cover.className = 'map-cover';
-      cover.innerHTML = '<span>Нажмите, чтобы двигать карту</span>';
+      const hint = document.createElement('span'); hint.textContent = T.mapHint; cover.appendChild(hint);
       cover.addEventListener('click', () => { mapBox.classList.add('live'); frame.focus(); });
       mapBox.appendChild(cover);
       mapBox.addEventListener('mouseleave', () => mapBox.classList.remove('live'));
@@ -281,7 +290,7 @@
     /* Сначала проверяем, что 2ГИС отвечает. Если сеть или блокировщик его не пускают, на месте карты остаётся адрес. */
     const tryStart = () => {
       if (!window.fetch) return start();
-      fetch(src, { mode: 'no-cors', credentials: 'omit' }).then(start, () => mapBox.classList.add('off'));
+      fetch(src, { mode: 'no-cors', credentials: 'omit' }).then(start, noMap);
     };
     if (hasIO) {
       const near = new IntersectionObserver(es => { if (es[0].isIntersecting) { near.disconnect(); tryStart(); } }, { rootMargin: '900px 0px' });
