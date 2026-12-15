@@ -119,6 +119,16 @@
     }
   }
 
+  /* ===== Цены: на телефоне раздел раскрывается по нажатию, на широком экране открыты все три ===== */
+  const tGroups = [...document.querySelectorAll('.t-group')];
+  if (tGroups.length && window.matchMedia) {
+    const wideT = window.matchMedia('(min-width:900px)');
+    const setT = () => tGroups.forEach(g => { g.open = wideT.matches; });
+    setT();
+    if (wideT.addEventListener) wideT.addEventListener('change', setT); else if (wideT.addListener) wideT.addListener(setT);
+    tGroups.forEach(g => g.querySelector('summary').addEventListener('click', e => { if (wideT.matches) e.preventDefault(); }));
+  }
+
   /* ===== «Что с машиной?»: три ответа на одном месте ===== */
   const tabBtns = [...document.querySelectorAll('.tabs [role="tab"]')];
   if (tabBtns.length) {
